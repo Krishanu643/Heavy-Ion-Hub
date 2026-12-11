@@ -72,7 +72,7 @@ requests, retries with back-off on 429/5xx, and responses cached for 20 h during
    ```bash
    git init && git add . && git commit -m "Initial commit"
    git branch -M main
-   git remote add origin https://github.com/<you>/<repo>.git
+   git remote add origin https://github.com/Krishanu643/Heavy-Ion-Hub.git
    git push -u origin main
    ```
 2. In the repo, go to **Settings → Pages → Source: GitHub Actions**.
