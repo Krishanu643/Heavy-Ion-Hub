@@ -17,6 +17,7 @@ Common edits
 All regular expressions are case-insensitive unless stated otherwise.
 """
 
+from datetime import datetime, timezone
 from pathlib import Path
 
 # --------------------------------------------------------------------------- #
@@ -25,7 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 CACHE_DIR = ROOT / ".cache" / "api"
-PAPERS_FILE = DATA_DIR / "papers.json"          # loaded by the website
+STORE_DIR = DATA_DIR / "store"                  # full records, one file per year (master copy)
+INDEX_DIR = DATA_DIR / "index"                  # light records per year, loaded by the website
+LEGACY_PAPERS_FILE = DATA_DIR / "papers.json"   # old single-file format (auto-migrated)
 META_FILE = DATA_DIR / "meta.json"              # filters + timestamps for website
 REFERENCES_FILE = DATA_DIR / "references.json"  # INSPIRE reference lists (pipeline only)
 
@@ -265,6 +268,7 @@ LINKING = {
     "require_observable": True,
     "max_links": 6,           # links stored per paper
     "max_age_gap_years": 8,   # do not link papers further apart than this (unless citing)
+    "prefilter_top": 30,      # candidates per theory paper that get the full (slower) scoring
 }
 
 # --------------------------------------------------------------------------- #
@@ -277,18 +281,21 @@ DAILY = {
     "doi_refresh_batch": 150,     # re-check this many unpublished papers for new DOIs per run
     "doi_refresh_min_days": 14,   # ...but not more often than this per paper
 }
+_THIS_YEAR = datetime.now(timezone.utc).year
 BACKFILL = {
-    "recent_days": 45,            # arXiv: everything matching from the last N days
-    "arxiv_page_size": 200,
-    "arxiv_max_results": 1500,
-    "years": list(range(2000, 2027)),   # INSPIRE: top-cited papers per year
-    "per_year": 40,
-    "inspire_page_size": 25,
+    # arXiv: harvest EVERY matching paper in these years (one date-sliced query per
+    # year, paged). ~850 papers/year match before the relevance filter.
+    "years": list(range(_THIS_YEAR - 20, _THIS_YEAR + 1)),
+    "arxiv_page_size": 500,
+    # INSPIRE: additionally take the N most-cited heavy-ion papers of each year
+    # (catches papers whose abstracts do not contain the arXiv search phrases).
+    "per_year": 100,
+    "inspire_page_size": 50,
+    "enrich_batch": 50,           # arXiv IDs per INSPIRE lookup query
 }
 TEST_OVERRIDES = {               # used with --test (small, quick, cached)
     "lookback_days": 7, "arxiv_max_results": 200, "doi_refresh_batch": 30,
-    "recent_days": 14, "backfill_arxiv_max_results": 300,
-    "years": list(range(2010, 2027, 2)), "per_year": 12,
+    "years": [_THIS_YEAR], "per_year": 12,
 }
 
 # --------------------------------------------------------------------------- #

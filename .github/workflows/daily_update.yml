@@ -25,7 +25,8 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - "data/papers.json"
+      - "data/store/**"
+      - "data/index/**"
       - "data/meta.json"
       - "data/references.json"
       - "README.md"
@@ -42,7 +43,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240   # a full 20-year backfill takes ~1 h; daily runs take ~1 min
     steps:
       - uses: actions/checkout@v7
 

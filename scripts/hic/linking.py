@@ -45,7 +45,8 @@ def _year(rec: dict) -> int:
         return 0
 
 
-def score_pair(th: dict, ex: dict, refs: dict[str, set], recid_to_id: dict[str, str]):
+def score_pair(th: dict, ex: dict, refs: dict[str, set]):
+    """Full score + human-readable reasons for one theory/experiment pair."""
     L = config.LINKING
     reasons = []
     score = 0.0
@@ -93,40 +94,74 @@ def score_pair(th: dict, ex: dict, refs: dict[str, set], recid_to_id: dict[str, 
 
 
 def link_all(papers: dict[str, dict], refs: dict[str, list[str]]) -> int:
-    """Populate ``related_papers`` for all papers in place. Returns number of links."""
+    """Populate ``related_papers`` for all papers in place. Returns number of links.
+
+    Two-stage for speed on large archives: a cheap pre-score (shared observables,
+    systems, citations) picks the best ``prefilter_top`` candidates per theory
+    paper, then the full score with reasons is computed only for those.
+    """
     L = config.LINKING
+    gap = L["max_age_gap_years"]
+    top_k = L.get("prefilter_top", 30)
     refsets = {k: set(v) for k, v in refs.items()}
-    recid_to_id = {p["inspire_id"]: pid for pid, p in papers.items() if p.get("inspire_id")}
 
     experiments = [p for p in papers.values() if p["type"] == "experiment"]
     theories = [p for p in papers.values() if p["type"] != "experiment"]
+    sys_sets = {p["id"]: frozenset(p["systems"]) for p in papers.values()}
 
-    # inverted index on observables -> experiment papers, to avoid O(N^2) on everything
-    by_obs = defaultdict(list)
+    # inverted index: observable -> year -> experiment papers
+    by_obs: dict[str, dict[int, list]] = defaultdict(lambda: defaultdict(list))
     for ex in experiments:
+        y = _year(ex)
         for o in ex["observables"]:
-            by_obs[o].append(ex)
+            by_obs[o][y].append(ex)
     ex_by_recid = {ex["inspire_id"]: ex for ex in experiments if ex.get("inspire_id")}
+    recid_cited_by: dict[str, set] = defaultdict(set)   # recid -> experiments whose references include it
+    for ex in experiments:
+        for rid in refsets.get(ex["id"], ()):
+            recid_cited_by[rid].add(ex["id"])
 
     candidates: dict[str, dict[str, tuple]] = defaultdict(dict)
     for th in theories:
-        pool = {}
+        ty = _year(th)
+        pre: dict[str, float] = defaultdict(float)
+        pool: dict[str, dict] = {}
         for o in th["observables"]:
-            for ex in by_obs[o]:
-                pool[ex["id"]] = ex
-        for rid in refsets.get(th["id"], ()):  # cited experimental papers
-            if rid in ex_by_recid:
-                pool[ex_by_recid[rid]["id"]] = ex_by_recid[rid]
-        for ex in pool.values():
-            s, reasons = score_pair(th, ex, refsets, recid_to_id)
+            for y, exs in by_obs[o].items():
+                if abs(y - ty) > gap:
+                    continue
+                for ex in exs:
+                    pre[ex["id"]] += L["w_observable"]
+                    pool[ex["id"]] = ex
+        cited = set()
+        for rid in refsets.get(th["id"], ()):        # theory cites experiment
+            ex = ex_by_recid.get(rid)
+            if ex:
+                cited.add(ex["id"]); pool[ex["id"]] = ex
+        if th.get("inspire_id"):                      # experiment cites theory
+            for eid in recid_cited_by.get(th["inspire_id"], ()):
+                cited.add(eid); pool[eid] = papers[eid]
+        for eid in cited:
+            pre[eid] += L["w_cites"]
+        if not pool:
+            continue
+        th_sys = sys_sets[th["id"]]
+        if th_sys:
+            for eid in pre:
+                pre[eid] += L["w_system"] * len(th_sys & sys_sets[eid])
+        best = sorted(pre.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]  # id tie-break: deterministic
+        for eid, _ in best:
+            ex = pool[eid]
+            s, reasons = score_pair(th, ex, refsets)
             if s >= L["min_score"]:
-                candidates[th["id"]][ex["id"]] = (s, reasons)
-                candidates[ex["id"]][th["id"]] = (s, reasons)
+                candidates[th["id"]][eid] = (s, reasons)
+                candidates[eid][th["id"]] = (s, reasons)
 
     n = 0
     for pid, p in papers.items():
-        best = sorted(candidates.get(pid, {}).items(), key=lambda kv: -kv[1][0])[:L["max_links"]]
-        p["related_papers"] = [{"id": oid, "score": s, "reasons": r} for oid, (s, r) in best]
+        best = sorted(candidates.get(pid, {}).items(), key=lambda kv: (-kv[1][0], kv[0]))[:L["max_links"]]
+        p["related_papers"] = [{"id": oid, "score": s, "year": _year(papers[oid]) or None, "reasons": r}
+                               for oid, (s, r) in best]
         n += len(p["related_papers"])
     log.info("Linking: %d theory-like, %d experiment papers, %d links stored",
              len(theories), len(experiments), n)

@@ -115,6 +115,23 @@ class ArxivSource:
             start += page_size
         return out
 
+    def harvest_period(self, start: str, end: str, page_size: int = 500,
+                       search_query: str | None = None) -> list[dict]:
+        """ALL matching papers submitted between start and end (YYYYMMDD, inclusive)."""
+        q = f"{search_query or build_search_query()} AND submittedDate:[{start}0000 TO {end}2359]"
+        out: list[dict] = []
+        start_idx = 0
+        while True:
+            params = {"search_query": q, "start": start_idx, "max_results": page_size,
+                      "sortBy": "submittedDate", "sortOrder": "ascending"}
+            records, total = self._query(params)
+            out.extend(records)
+            start_idx += page_size
+            if not records or start_idx >= total:
+                break
+        log.info("arXiv %s-%s: %d papers", start, end, len(out))
+        return out
+
     def fetch_ids(self, ids: list[str], batch: int = 50) -> list[dict]:
         out = []
         for i in range(0, len(ids), batch):

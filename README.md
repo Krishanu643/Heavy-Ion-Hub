@@ -18,8 +18,9 @@ index.html                  page shell (Feed, Paper, Start Here, About views + f
 css/style.css               all styling; colours are CSS variables at the top
 js/app.js                   all front-end logic (filters, cards, links drawer, guide)
 data/
-  papers.json               paper archive (generated, loaded by the site)
-  meta.json                 filter definitions, counts, timestamps (generated)
+  store/<year>.json         full paper records, one file per year (generated; master copy)
+  index/<year>.json         light records per year that the site loads at start-up (generated)
+  meta.json                 filter definitions, counts, year list, timestamps (generated)
   references.json           INSPIRE reference lists, used for linking (generated, not deployed)
   starter_guide.json        "Start Here" content (EDIT BY HAND)
 scripts/
@@ -54,8 +55,8 @@ The site must be served over HTTP. Opening `index.html` directly (`file://`) blo
 | Command | What it does |
 |---|---|
 | `fetch_papers.py` / `--daily` | arXiv submissions from the last 5 days, plus INSPIRE recent records. Merges into `data/` (never deletes). Also re-checks up to 150 unpublished papers for new DOIs/journal refs. |
-| `--backfill` | Milestone papers, the last 45 days of arXiv, and the top-cited heavy-ion papers per year (2000–now) from INSPIRE. |
-| `--backfill --years 2015-2020` | Backfill only those years. |
+| `--backfill` | Milestone papers, **every** matching arXiv paper of the last 20 years, and the 100 most-cited heavy-ion papers per year from INSPIRE, all enriched with DOI/journal/citations. ~17k papers; takes about an hour. |
+| `--backfill --years 2000-2005` | Backfill only those years (e.g. to extend the archive further back). |
 | `--relink-only` | **No network.** Re-tags, re-classifies and re-links stored papers. Run this after editing `config.py`. |
 | `--prune` | Also delete stored papers that no longer pass the relevance filter. |
 | `--test` | Smaller batch sizes (combine with `--daily` or `--backfill`). |
@@ -95,7 +96,8 @@ Manual modes in *Run workflow*: `daily`, `backfill`, `relink` (after config edit
 | Teach the linker a new observable | `OBSERVABLES` (label + regex) | `--relink-only` |
 | Make links stricter or looser | `LINKING` (`min_score`, weights, `max_links`) | `--relink-only` |
 | Change Theory/Experiment rules | `EXPERIMENTAL_CATEGORIES`, `REVIEW_PATTERN`, … in `config.py`; logic in `tagging.classify` | `--relink-only` |
-| Add a landmark paper | `MILESTONE_ARXIV_IDS` | `--backfill` (or wait for the next manual backfill) |
+| Add a landmark paper | `MILESTONE_ARXIV_IDS` | `--backfill --years <its year>` |
+| Cover more years | `BACKFILL["years"]` in `config.py` (default: last 20 years) | `--backfill --years 2000-2005` |
 | Edit the learning path, reviews, textbooks, software | `data/starter_guide.json` | `validate_data.py --check-links` |
 | Change the update schedule | `cron:` line in `.github/workflows/daily_update.yml` | commit |
 | Change colours or layout | CSS variables at the top of `css/style.css` | refresh |
@@ -129,7 +131,16 @@ The top 6 counterparts with score ≥ 6 are stored in `related_papers`, with hum
 
 ---
 
-## Data schema (one entry in `papers.json`)
+## How the data is stored and loaded
+
+The archive is split by submission year so it can grow without one huge file.
+- `data/store/<year>.json` holds full records. It's the pipeline's master copy, and the site fetches a year's file only when someone opens an abstract, copies BibTeX or opens the links drawer.
+- `data/index/<year>.json` holds slim records (no abstract or BibTeX). The site loads the two newest years first, renders immediately, then streams the older years in the background ("loading archive 5/21 years…").
+- Which fields go into the index is set by `INDEX_FIELDS` in `scripts/hic/store.py`.
+
+Every shard has one paper per line, so the daily git commits stay small.
+
+## Data schema (one entry in `data/store/<year>.json`)
 
 ```jsonc
 {

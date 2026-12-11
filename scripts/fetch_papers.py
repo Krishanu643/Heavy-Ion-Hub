@@ -5,7 +5,8 @@ Heavy-Ion Physics Hub -- paper fetcher (arXiv + INSPIRE-HEP).
 Usage
 -----
   python scripts/fetch_papers.py                 # --daily (default): newest preprints, merge into data/
-  python scripts/fetch_papers.py --backfill      # milestones + recent weeks + top-cited per year
+  python scripts/fetch_papers.py --backfill      # milestones + ALL matching arXiv papers of the last
+                                                 # 20 years + top-cited per year from INSPIRE
   python scripts/fetch_papers.py --test          # small, cached run (good for development)
   python scripts/fetch_papers.py --relink-only   # NO network: re-tag + re-link existing data
                                                  # (run this after editing scripts/hic/config.py)
@@ -73,6 +74,13 @@ def fetch_arxiv_recent(arxiv: ArxivSource, col: Collector, days: int, page: int,
         col.add(rec)
 
 
+def harvest_arxiv_years(arxiv: ArxivSource, col: Collector, years: list[int], page: int):
+    """Complete arXiv harvest, one date-sliced query per year."""
+    for y in years:
+        for rec in arxiv.harvest_period(f"{y}0101", f"{y}1231", page):
+            col.add(rec)
+
+
 def fetch_milestones(arxiv: ArxivSource, col: Collector):
     for rec in arxiv.fetch_ids(config.MILESTONE_ARXIV_IDS):
         col.add(rec, milestone=True)
@@ -94,7 +102,8 @@ def fetch_inspire_recent(inspire: InspireSource, col: Collector, days: int, max_
         col.add(rec, refs)
 
 
-def enrich_with_inspire(inspire: InspireSource, col: Collector, store: dict, refresh_batch: int, refresh_days: int):
+def enrich_with_inspire(inspire: InspireSource, col: Collector, store: dict, refresh_batch: int,
+                        refresh_days: int, batch: int = 25):
     """Add DOI / journal / citations / references from INSPIRE for arXiv-only records,
     and re-check older unpublished papers for a newly assigned DOI."""
     need = [pid for pid, r in col.records.items()
@@ -107,7 +116,9 @@ def enrich_with_inspire(inspire: InspireSource, col: Collector, store: dict, ref
     need += [p["id"] for p in stale[:refresh_batch]]
     log.info("INSPIRE enrichment for %d papers (%d DOI refreshes)", len(need), min(len(stale), refresh_batch))
     found = set()
-    for rec, refs in inspire.lookup_arxiv(need):
+    for i, (rec, refs) in enumerate(inspire.lookup_arxiv(need, batch=batch), 1):
+        if i % 1000 == 0:
+            log.info("INSPIRE enrichment: %d/%d", i, len(need))
         if rec["id"] not in col.records and rec["id"] in store:
             col.records[rec["id"]] = {"id": rec["id"]}  # placeholder so the update is merged
             col.records[rec["id"]]["sources"] = list(store[rec["id"]].get("sources", []))
@@ -191,8 +202,7 @@ def main(argv=None) -> int:
     if args.test:
         D.update(lookback_days=T["lookback_days"], arxiv_max_results=T["arxiv_max_results"],
                  doi_refresh_batch=T["doi_refresh_batch"])
-        B.update(recent_days=T["recent_days"], arxiv_max_results=T["backfill_arxiv_max_results"],
-                 years=T["years"], per_year=T["per_year"])
+        B.update(years=T["years"], per_year=T["per_year"])
     if args.years:
         B["years"] = args.years
 
@@ -203,13 +213,15 @@ def main(argv=None) -> int:
 
     try:
         if args.backfill:
+            log.info("Backfill years %d-%d", min(B["years"]), max(B["years"]))
             fetch_milestones(arxiv, col)
-            fetch_arxiv_recent(arxiv, col, B["recent_days"], B["arxiv_page_size"], B["arxiv_max_results"])
+            harvest_arxiv_years(arxiv, col, B["years"], B["arxiv_page_size"])
             fetch_inspire_years(inspire, col, B["years"], B["per_year"], B["inspire_page_size"])
         else:
             fetch_arxiv_recent(arxiv, col, D["lookback_days"], D["arxiv_page_size"], D["arxiv_max_results"])
             fetch_inspire_recent(inspire, col, D["lookback_days"])
-        enrich_with_inspire(inspire, col, store, D["doi_refresh_batch"], D["doi_refresh_min_days"])
+        enrich_with_inspire(inspire, col, store, D["doi_refresh_batch"], D["doi_refresh_min_days"],
+                            batch=B["enrich_batch"])
     except Exception:  # keep whatever was collected; never wipe existing data
         log.exception("Fetching failed part-way; merging what was collected so far")
 

@@ -2,8 +2,9 @@
    Heavy-Ion Physics Hub — front-end (vanilla JS, no build step)
 
    Data files (produced by scripts/fetch_papers.py):
-     data/papers.json         { papers: [...] }
-     data/meta.json           filter definitions, counts, timestamps
+     data/meta.json           filter definitions, counts, list of year shards, timestamps
+     data/index/<year>.json   light records (loaded at start-up, newest year first)
+     data/store/<year>.json   full records (loaded on demand: abstract, BibTeX, link reasons)
      data/starter_guide.json  "Start Here" content (hand-edited)
 
    Views (hash routes):  #feed?…filters…   #paper/<id>   #start   #about
@@ -16,7 +17,14 @@
   // ------------------------------------------------------------------ config
   const CONFIG = {
     pageSize: 25,
-    dataPaths: { papers: "data/papers.json", meta: "data/meta.json", guide: "data/starter_guide.json" },
+    dataPaths: {
+      meta: "data/meta.json",
+      guide: "data/starter_guide.json",
+      index: (year) => `data/index/${year}.json`, // light records, loaded at start-up (newest year first)
+      store: (year) => `data/store/${year}.json`, // full records, loaded on demand (abstract, BibTeX, link reasons)
+    },
+    initialShards: 2,      // year files loaded before the first render; the rest load in the background
+    shardConcurrency: 4,
     maxAuthorsShown: 6,
     newBadgeDays: 2,          // "NEW" badge: first seen within N days of the last daily update…
     newBadgeSubmittedDays: 4, // …and submitted within N days of the newest paper
@@ -34,6 +42,9 @@
   const state = {
     papers: [], byId: new Map(), meta: {}, guide: null,
     filters: DEFAULT_FILTERS(), results: [], shown: 0,
+    shardsTotal: 0, shardsLoaded: 0, loadingDone: false,
+    allLoaded: Promise.resolve(), // resolves when every year index has loaded
+    details: new Map(),           // year -> Promise<Map(id -> full record)>
   };
 
   // ------------------------------------------------------------------ utils
@@ -94,17 +105,73 @@
     return r.json();
   }
 
-  async function loadData() {
-    const [papers, meta] = await Promise.all([fetchJSON(CONFIG.dataPaths.papers), fetchJSON(CONFIG.dataPaths.meta).catch(() => ({}))]);
-    state.meta = meta;
-    state.papers = papers.papers || [];
-    for (const p of state.papers) {
-      p._hay = [p.title, (p.authors || []).join(" "), (p.collaborations || []).join(" "), p.arxiv_id, p.doi, p.journal_ref, p.texkey, p.id]
+  // Same rule as scripts/hic/store.py:shard_key
+  const shardOf = (p) => (/^\d{4}/.test(p.submitted || "") ? p.submitted.slice(0, 4) : "undated");
+
+  function urlsFor(p) {
+    const u = {};
+    if (p.arxiv_id) { u.abs = `https://arxiv.org/abs/${p.arxiv_id}`; u.pdf = `https://arxiv.org/pdf/${p.arxiv_id}`; }
+    if (p.doi) u.doi = `https://doi.org/${p.doi}`;
+    if (p.inspire_id) u.inspire = `https://inspirehep.net/literature/${p.inspire_id}`;
+    return u;
+  }
+
+  function addPapers(list) {
+    for (const p of list) {
+      p._hay = [p.title, (p.authors || []).join(" "), (p.collaborations || []).join(" "), p.arxiv_id, p.doi, p.journal_ref, p.id]
         .join(" ").toLowerCase();
       p._date = parseDate(p.submitted)?.getTime() || 0;
       p._exps = new Set([...(p.experiments || []), ...(p.mentioned_experiments || [])]);
+      p.urls = urlsFor(p);
+      if (!state.byId.has(p.id)) state.papers.push(p);
       state.byId.set(p.id, p);
     }
+  }
+
+  /** Load meta + the newest year files; the remaining years stream in afterwards. */
+  async function loadData() {
+    state.meta = await fetchJSON(CONFIG.dataPaths.meta);
+    const years = (state.meta.shards || []).map((s) => s.year); // newest first
+    state.shardsTotal = years.length;
+    const loadShard = async (y) => {
+      addPapers(await fetchJSON(CONFIG.dataPaths.index(y)));
+      state.shardsLoaded++;
+    };
+    await Promise.all(years.slice(0, CONFIG.initialShards).map(loadShard));
+    const rest = years.slice(CONFIG.initialShards);
+    if (!rest.length) { state.loadingDone = true; return; }
+    state.allLoaded = (async () => {
+      let i = 0;
+      const worker = async () => {
+        while (i < rest.length) {
+          const y = rest[i++];
+          try { await loadShard(y); } catch (e) { console.warn("shard", y, e); state.shardsLoaded++; }
+          refreshAfterLoad();
+        }
+      };
+      await Promise.all(Array.from({ length: CONFIG.shardConcurrency }, worker));
+      state.loadingDone = true;
+      refreshAfterLoad();
+    })();
+  }
+
+  /** Full record (abstract, BibTeX, link reasons…) from data/store/<year>.json, cached per year. */
+  async function ensureDetails(p) {
+    if (p._full) return p;
+    const y = shardOf(p);
+    if (!state.details.has(y)) {
+      state.details.set(y, fetchJSON(CONFIG.dataPaths.store(y))
+        .then((list) => new Map(list.map((x) => [x.id, x])))
+        .catch((e) => { state.details.delete(y); throw e; }));
+    }
+    const full = (await state.details.get(y)).get(p.id);
+    if (full) {
+      for (const k of ["abstract", "bibtex", "authors", "type_reason", "observables", "related_papers", "comment", "texkey"]) {
+        if (full[k] !== undefined) p[k] = full[k];
+      }
+    }
+    p._full = true;
+    return p;
   }
 
   // ------------------------------------------------------------------ filters: URL <-> state
@@ -235,7 +302,7 @@
     return true;
   }
 
-  function applyFilters({ keepScroll = false } = {}) {
+  function computeResults() {
     const f = state.filters;
     const now = Date.now();
     const minDate = { today: latestCutoff(), week: now - 7 * DAY, month: now - 31 * DAY, year: now - 366 * DAY }[f.range] || 0;
@@ -249,14 +316,41 @@
       links: (a, b) => (b.related_papers?.length || 0) - (a.related_papers?.length || 0) || b._date - a._date,
     };
     res.sort(sorters[f.sort] || sorters.date);
+    return res;
+  }
+
+  function countText(n) {
+    const more = state.loadingDone ? "" : ` · loading archive ${state.shardsLoaded}/${state.shardsTotal} years…`;
+    return `${n.toLocaleString()} paper${n === 1 ? "" : "s"}${more}`;
+  }
+
+  // Called while older years stream in. If the visible cards are unchanged
+  // (typical for "newest first"), just extend the result list silently.
+  const refreshAfterLoad = debounce(() => {
+    $("#brand-stats").textContent = `${state.papers.length.toLocaleString()} papers · Theory ↔ Experiment linked`;
+    if ($("#view-feed").hidden) return;
+    const res = computeResults();
+    const same = state.shown > 0 && state.results.slice(0, state.shown).every((p, i) => res[i] === p);
+    if (same) {
+      state.results = res;
+      $("#result-count").textContent = countText(res.length);
+      $("#load-more").hidden = state.shown >= res.length;
+    } else {
+      applyFilters({ keepScroll: true });
+    }
+  }, 250);
+
+  function applyFilters({ keepScroll = false } = {}) {
+    const f = state.filters;
+    const res = computeResults();
     state.results = res;
     state.shown = 0;
     $("#paper-list").innerHTML = "";
     reflectFilterUI();
     syncUrl();
     const n = res.length;
-    $("#result-count").textContent = `${n.toLocaleString()} paper${n === 1 ? "" : "s"}`;
-    if (!n) {
+    $("#result-count").textContent = countText(n);
+    if (!n && state.loadingDone) {
       $("#paper-list").innerHTML = `<div class="empty"><p><strong>No papers match these filters.</strong></p><p>Try a wider date range or <button type="button" class="link-btn" id="empty-reset">reset all filters</button>.</p></div>`;
       $("#empty-reset").onclick = () => { state.filters = DEFAULT_FILTERS(); applyFilters(); };
     }
@@ -343,7 +437,7 @@
         <div class="authors">${authorsText(p)}</div>
         ${pub.length ? `<div class="pubinfo">${pub.join(" · ")}</div>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
-        ${p.abstract ? `<details class="abstract"${open ? " open" : ""}><summary>Abstract</summary><p>${esc(p.abstract)}</p></details>` : ""}
+        <details class="abstract"${open ? " open" : ""}><summary>Abstract</summary><p class="abs-text">${p._full ? esc(p.abstract || "No abstract available.") : "Loading…"}</p></details>
         <div class="actions">
           ${linkButtons(p)}
           <button type="button" class="btn" data-action="bibtex" title="Copy BibTeX to clipboard">Copy BibTeX</button>
@@ -384,27 +478,62 @@
     }
     if (!p) return;
     if (btn.dataset.action === "bibtex") {
+      try { await ensureDetails(p); } catch { toast("Could not load BibTeX — try again"); return; }
       await copyText(p.bibtex || "");
       toast("BibTeX copied to clipboard");
     } else if (btn.dataset.action === "links") {
       const drawer = $(".drawer", card);
       const open = drawer.hidden;
-      if (open && !drawer.innerHTML.trim()) { drawer.innerHTML = drawerHTML(p); renderMath(drawer); }
       drawer.hidden = !open;
       btn.setAttribute("aria-expanded", open);
+      if (open && !drawer.dataset.ready) {
+        drawer.innerHTML = `<p class="muted small">Loading linked papers…</p>`;
+        try { await Promise.all([ensureDetails(p), state.allLoaded]); } catch { drawer.innerHTML = `<p class="muted small">Could not load links.</p>`; return; }
+        drawer.innerHTML = drawerHTML(p);
+        drawer.dataset.ready = "1";
+        renderMath(drawer);
+      }
     }
   });
 
+  // Lazy abstracts: fetch the year's full records the first time an abstract is opened.
+  document.addEventListener("toggle", async (e) => {
+    const det = e.target;
+    if (!det.matches?.("details.abstract") || !det.open) return;
+    const card = det.closest(".card");
+    const p = card && state.byId.get(card.dataset.id);
+    const box = $(".abs-text", det);
+    if (!p || !box || box.dataset.ready) return;
+    try { await ensureDetails(p); } catch { box.textContent = "Could not load the abstract — try again."; return; }
+    box.textContent = p.abstract || "No abstract available.";
+    box.dataset.ready = "1";
+    renderMath(box);
+  }, true);
+
+  // Warm the cache when the pointer approaches BibTeX/links buttons, so the
+  // clipboard write happens quickly after the click (browsers require that).
+  document.addEventListener("pointerover", (e) => {
+    const btn = e.target.closest?.('[data-action="bibtex"], [data-action="links"]');
+    const p = btn && state.byId.get(btn.closest(".card")?.dataset.id);
+    if (p && !p._full) ensureDetails(p).catch(() => {});
+  });
+
   // ------------------------------------------------------------------ single paper view
-  function showPaper(id) {
-    const p = state.byId.get(id);
+  async function showPaper(id) {
     const box = $("#paper-detail");
+    box.innerHTML = `<p class="muted">Loading…</p>`;
+    if (!state.byId.has(id)) await state.allLoaded;
+    const p = state.byId.get(id);
+    if (p) {
+      try { await Promise.all([ensureDetails(p), state.allLoaded]); } catch { /* show what we have */ }
+    }
+    if (route.current !== `paper/${id}`) return; // user navigated away meanwhile
     if (!p) {
       box.innerHTML = `<div class="empty">Paper <code>${esc(id)}</code> is not in the archive.</div>`;
       return;
     }
     document.title = `${p.title.replace(/\$/g, "")} · Heavy-Ion Physics Hub`;
-    box.innerHTML = cardHTML(p, { open: true }) +
+    box.innerHTML = cardHTML(p, { open: true }).replace('<div class="drawer" ', '<div class="drawer" data-ready="1" ') +
       (p.type_reason ? `<p class="muted small">Classified as <strong>${CONFIG.typeLabels[p.type]}</strong>: ${esc(p.type_reason)}.
         ${(p.observables || []).length ? `Observables detected: ${esc(p.observables.map(obsLabel).join(", "))}.` : ""}</p>` : "") +
       (p.bibtex ? `<details class="abstract"><summary>BibTeX</summary><pre class="formulas">${esc(p.bibtex)}</pre></details>` : "");
@@ -484,12 +613,17 @@
       e.preventDefault();
       document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
     }));
+    // "In hub" buttons need the whole archive: re-render once it has loaded
+    if (!state.loadingDone && !showStart.waiting) {
+      showStart.waiting = true;
+      state.allLoaded.then(() => { showStart.waiting = false; if (!$("#view-start").hidden) showStart(); });
+    }
   }
 
   // ------------------------------------------------------------------ footer / header stats
   function renderMetaInfo() {
     const m = state.meta;
-    const total = state.papers.length;
+    const total = m.total_papers || state.papers.length;
     const c = m.counts_by_type || {};
     $("#brand-stats").textContent = `${total.toLocaleString()} papers · Theory ↔ Experiment linked`;
     $("#timestamps").innerHTML =
@@ -507,6 +641,7 @@
     const hash = location.hash || "#feed";
     const [path, qs = ""] = hash.slice(1).split("?");
     const [view, ...rest] = path.split("/");
+    route.current = view === "paper" ? `paper/${decodeURIComponent(rest.join("/"))}` : view;
     const name = ["feed", "paper", "start", "about"].includes(view) ? view : "feed";
     $$(".view").forEach((v) => (v.hidden = v.id !== `view-${name}`));
     $$(".main-nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === (name === "paper" ? "feed" : name)));

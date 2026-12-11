@@ -26,13 +26,35 @@ REQUIRED = ["id", "title", "authors", "submitted", "type", "urls", "bibtex", "re
 TYPES = {"theory", "experiment", "phenomenology", "review"}
 
 
+def _load_shards(d):
+    out = {}
+    for f in sorted(d.glob("*.json")):
+        out[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    return out
+
+
 def check_papers():
-    data = json.loads(config.PAPERS_FILE.read_text(encoding="utf-8"))
-    papers = data["papers"]
+    store = _load_shards(config.STORE_DIR)
+    index = _load_shards(config.INDEX_DIR)
+    meta = json.loads(config.META_FILE.read_text(encoding="utf-8"))
+    papers = [p for items in store.values() for p in items]
+    if not papers:
+        errors.append(f"no papers found in {config.STORE_DIR}")
+        return
     ids = [p["id"] for p in papers]
     if len(ids) != len(set(ids)):
-        errors.append("duplicate paper ids in papers.json")
+        errors.append("duplicate paper ids across store shards")
     idset = set(ids)
+    if set(store) != set(index):
+        errors.append(f"store and index shards differ: {sorted(set(store) ^ set(index))}")
+    for year, items in store.items():
+        if len(index.get(year, [])) != len(items):
+            errors.append(f"shard {year}: {len(items)} store records but {len(index.get(year, []))} index records")
+        if year != "undated" and any(not p.get("submitted", "").startswith(year) for p in items):
+            errors.append(f"shard {year}: contains papers from another year")
+    shard_meta = {s["year"]: s["count"] for s in meta.get("shards", [])}
+    if shard_meta != {k: len(v) for k, v in store.items()}:
+        errors.append("meta.json shard list does not match data/store")
     for p in papers:
         for f in REQUIRED:
             if f not in p:
@@ -51,8 +73,10 @@ def check_papers():
             elif r["id"] == p["id"]:
                 errors.append(f"{p['id']}: links to itself")
     n_link = sum(1 for p in papers if p.get("related_papers"))
-    print(f"papers.json: {len(papers)} papers, {sum(1 for p in papers if p.get('doi'))} with DOI, "
-          f"{n_link} with theory/experiment links")
+    size = lambda d: sum(f.stat().st_size for f in d.glob("*.json")) / 1e6
+    print(f"archive: {len(papers)} papers in {len(store)} year shards, "
+          f"{sum(1 for p in papers if p.get('doi'))} with DOI, {n_link} with theory/experiment links")
+    print(f"size: store {size(config.STORE_DIR):.1f} MB, index (loaded by site) {size(config.INDEX_DIR):.1f} MB")
 
 
 def iter_guide_entries(guide):
