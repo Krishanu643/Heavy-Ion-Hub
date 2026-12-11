@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T05:54:40Z",
- "last_daily_update": "2026-12-11T05:49:33Z",
+ "generated_at": "2026-12-11T06:30:35Z",
+ "last_daily_update": "2026-12-11T06:30:35Z",
  "last_backfill": "2026-12-11T05:52:08Z",
  "latest_submission": "2026-12-10",
  "total_papers": 913,
@@ -181,11 +181,13 @@
   "freezeout": "Freeze-out / hadrochemistry"
  },
  "last_run": {
-  "mode": "relink",
-  "at": "2026-12-11T05:54:40Z",
+  "mode": "daily",
+  "at": "2026-12-11T06:30:35Z",
   "added": 0,
-  "updated": 0,
-  "rejected": 0,
-  "pruned": 2
+  "updated": 31,
+  "rejected": 7,
+  "pruned": 0,
+  "requests_network": 3,
+  "requests_cached": 0
  }
 }

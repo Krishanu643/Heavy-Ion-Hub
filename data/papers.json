@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T05:54:40Z",
+ "generated_at": "2026-12-11T06:30:35Z",
  "count": 913,
  "papers": [
   {
@@ -1646,13 +1646,6 @@
    },
    "related_papers": [
     {
-     "id": "nucl-ex/0611020",
-     "score": 6.5,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
      "id": "1311.0214",
      "score": 6.5,
      "reasons": [
@@ -1660,14 +1653,21 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
-     "score": 6.0,
+     "id": "nucl-ex/0611020",
+     "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
      "id": "2606.19967",
+     "score": 6.0,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
+     "id": "nucl-ex/0501009",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -3302,12 +3302,12 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "0808.2041",
      "score": 8.41,
      "reasons": [
       "theory paper cites this measurement",
       "system: Au+Au",
-      "10 shared references"
+      "9 shared references"
      ]
     }
    ]
@@ -3673,14 +3673,14 @@
      ]
     },
     {
-     "id": "2005.11131",
+     "id": "2606.19967",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "2606.19967",
+     "id": "2005.11131",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -5848,14 +5848,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "nucl-ex/0410003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0410003",
+     "id": "nucl-ex/0501009",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -8578,14 +8578,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0410003",
+     "id": "2211.04384",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "2211.04384",
+     "id": "nucl-ex/0410003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -15402,6 +15402,13 @@
      ]
     },
     {
+     "id": "1607.01487",
+     "score": 6.5,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
      "id": "2504.00817",
      "score": 6.5,
      "reasons": [
@@ -15410,13 +15417,6 @@
     },
     {
      "id": "1701.07065",
-     "score": 6.5,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
-     "id": "1607.01487",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -15758,7 +15758,8 @@
       "10 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2606.05694",
@@ -15888,7 +15889,8 @@
       "8 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2605.28788",
@@ -16093,7 +16095,8 @@
       "theory paper cites this measurement"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2605.15717",
@@ -16853,7 +16856,8 @@
       "4 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2603.08776",
@@ -17053,7 +17057,8 @@
       "6 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2602.21325",
@@ -17492,7 +17497,8 @@
     "inspire": "https://inspirehep.net/literature/3118092",
     "bibtex": "https://inspirehep.net/api/literature/3118092?format=bibtex"
    },
-   "related_papers": []
+   "related_papers": [],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2602.02679",
@@ -18235,7 +18241,8 @@
       "13 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2509.19430",
@@ -18340,7 +18347,7 @@
      ]
     },
     {
-     "id": "1802.09145",
+     "id": "1805.05635",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -18682,7 +18689,8 @@
       "21 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2507.09307",
@@ -18875,14 +18883,14 @@
      ]
     },
     {
-     "id": "1301.4361",
+     "id": "0711.3724",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "0711.3724",
+     "id": "1301.4361",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -20564,14 +20572,14 @@
      ]
     },
     {
-     "id": "0808.2041",
+     "id": "nucl-ex/0409015",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0409015",
+     "id": "0808.2041",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -20755,7 +20763,8 @@
       "16 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "2411.11753",
@@ -22767,7 +22776,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "nucl-ex/0410003",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -22781,14 +22790,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0410003",
+     "id": "1012.1004",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "1012.1004",
+     "id": "nucl-ex/0501009",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -23738,14 +23747,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0206011",
+     "id": "nucl-ex/0109003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0109003",
+     "id": "nucl-ex/0206011",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -24189,14 +24198,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "nucl-ex/0410003",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0410003",
+     "id": "nucl-ex/0501009",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -25762,7 +25771,7 @@
      ]
     },
     {
-     "id": "1303.1794",
+     "id": "1607.01487",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -26196,7 +26205,7 @@
      ]
     },
     {
-     "id": "2002.08701",
+     "id": "1101.2361",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -26210,7 +26219,14 @@
      ]
     },
     {
-     "id": "inspire:1758156",
+     "id": "1805.02973",
+     "score": 6.0,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
+     "id": "2002.08701",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -26218,13 +26234,6 @@
     },
     {
      "id": "2001.02852",
-     "score": 6.0,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
-     "id": "1805.02973",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -32030,19 +32039,19 @@
      ]
     },
     {
-     "id": "1903.01790",
-     "score": 7.82,
-     "reasons": [
-      "theory paper cites this measurement",
-      "9 shared references"
-     ]
-    },
-    {
      "id": "1602.01119",
      "score": 7.82,
      "reasons": [
       "theory paper cites this measurement",
       "8 shared references"
+     ]
+    },
+    {
+     "id": "1903.01790",
+     "score": 7.82,
+     "reasons": [
+      "theory paper cites this measurement",
+      "9 shared references"
      ]
     },
     {
@@ -32266,14 +32275,14 @@
      ]
     },
     {
-     "id": "1701.07065",
+     "id": "1607.01487",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "1607.01487",
+     "id": "1701.07065",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -33976,7 +33985,7 @@
      ]
     },
     {
-     "id": "1411.2357",
+     "id": "1012.1004",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -37105,21 +37114,21 @@
      ]
     },
     {
-     "id": "1005.1627",
-     "score": 9.14,
-     "reasons": [
-      "theory paper cites this measurement",
-      "system: pp",
-      "15 shared references"
-     ]
-    },
-    {
      "id": "1506.03981",
      "score": 9.14,
      "reasons": [
       "theory paper cites this measurement",
       "system: pp",
       "55 shared references"
+     ]
+    },
+    {
+     "id": "1005.1627",
+     "score": 9.14,
+     "reasons": [
+      "theory paper cites this measurement",
+      "system: pp",
+      "15 shared references"
      ]
     },
     {
@@ -37249,7 +37258,7 @@
      ]
     },
     {
-     "id": "1307.1094",
+     "id": "1412.6828",
      "score": 12.5,
      "reasons": [
       "theory paper cites this measurement",
@@ -37257,7 +37266,7 @@
      ]
     },
     {
-     "id": "1512.07227",
+     "id": "1601.03658",
      "score": 12.5,
      "reasons": [
       "theory paper cites this measurement",
@@ -38844,13 +38853,6 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
-     "score": 6.0,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
      "id": "1004.3514",
      "score": 6.0,
      "reasons": [
@@ -38859,6 +38861,13 @@
     },
     {
      "id": "1011.3916",
+     "score": 6.0,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
+     "id": "nucl-ex/0501009",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -38936,7 +38945,7 @@
      ]
     },
     {
-     "id": "1011.3916",
+     "id": "1012.1657",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -38944,7 +38953,7 @@
      ]
     },
     {
-     "id": "1012.1657",
+     "id": "1011.3916",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -39400,13 +39409,6 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
-     "score": 6.0,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
      "id": "1105.3865",
      "score": 6.0,
      "reasons": [
@@ -39415,6 +39417,13 @@
     },
     {
      "id": "nucl-ex/0410003",
+     "score": 6.0,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
+     "id": "nucl-ex/0501009",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -43046,7 +43055,7 @@
      ]
     },
     {
-     "id": "1009.4122",
+     "id": "1205.0206",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -43054,7 +43063,7 @@
      ]
     },
     {
-     "id": "1512.07227",
+     "id": "nucl-ex/0610036",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -43456,7 +43465,7 @@
      ]
     },
     {
-     "id": "0909.1717",
+     "id": "1506.03981",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -43470,7 +43479,7 @@
      ]
     },
     {
-     "id": "1506.03981",
+     "id": "0909.1717",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -44179,7 +44188,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "1401.3043",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -44187,7 +44196,7 @@
      ]
     },
     {
-     "id": "1401.3043",
+     "id": "nucl-ex/0501009",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -46783,14 +46792,14 @@
      ]
     },
     {
-     "id": "0909.1717",
+     "id": "0909.1739",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "0909.1739",
+     "id": "0909.1717",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -50326,14 +50335,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0206011",
+     "id": "nucl-ex/0109003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0109003",
+     "id": "nucl-ex/0206011",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -55312,14 +55321,14 @@
      ]
     },
     {
-     "id": "0704.3599",
+     "id": "0801.4020",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "0801.4020",
+     "id": "0704.3599",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -56560,14 +56569,14 @@
      ]
     },
     {
-     "id": "0808.2041",
+     "id": "nucl-ex/0409015",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0409015",
+     "id": "0808.2041",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -59547,14 +59556,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0607012",
+     "id": "nucl-ex/0109003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "nucl-ex/0607012",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -60818,6 +60827,13 @@
      ]
     },
     {
+     "id": "nucl-ex/0611020",
+     "score": 6.5,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
      "id": "1011.3914",
      "score": 6.5,
      "reasons": [
@@ -60826,13 +60842,6 @@
     },
     {
      "id": "nucl-ex/0607012",
-     "score": 6.5,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
-     "id": "nucl-ex/0611020",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -66194,14 +66203,14 @@
      ]
     },
     {
-     "id": "hep-ex/0609010",
+     "id": "hep-ex/0412036",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "hep-ex/0412036",
+     "id": "hep-ex/0609010",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -67691,6 +67700,13 @@
      ]
     },
     {
+     "id": "nucl-ex/0407012",
+     "score": 6.5,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
      "id": "nucl-ex/0305013",
      "score": 6.5,
      "reasons": [
@@ -67699,13 +67715,6 @@
     },
     {
      "id": "nucl-ex/0107003",
-     "score": 6.5,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
-     "id": "nucl-ex/0407012",
      "score": 6.5,
      "reasons": [
       "theory paper cites this measurement"
@@ -68779,14 +68788,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0206011",
+     "id": "nucl-ex/0304022",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0304022",
+     "id": "nucl-ex/0206011",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -69706,14 +69715,15 @@
      ]
     },
     {
-     "id": "nucl-ex/0307003",
+     "id": "nucl-ex/0410003",
      "score": 7.04,
      "reasons": [
       "theory paper cites this measurement",
-      "4 shared references"
+      "18 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "0712.2451",
@@ -70155,7 +70165,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0501016",
+     "id": "nucl-ex/0305013",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -70169,21 +70179,21 @@
      ]
     },
     {
-     "id": "nucl-ex/0409015",
+     "id": "nucl-ex/0411036",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0507004",
+     "id": "hep-ex/0609031",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0305013",
+     "id": "nucl-ex/0611020",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -72185,7 +72195,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0501009",
+     "id": "nucl-ex/0410003",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -72199,7 +72209,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0410003",
+     "id": "nucl-ex/0501009",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -76777,13 +76787,6 @@
      ]
     },
     {
-     "id": "nucl-ex/0009011",
-     "score": 6.0,
-     "reasons": [
-      "theory paper cites this measurement"
-     ]
-    },
-    {
      "id": "nucl-ex/0210033",
      "score": 6.0,
      "reasons": [
@@ -76792,6 +76795,13 @@
     },
     {
      "id": "nucl-ex/0304022",
+     "score": 6.0,
+     "reasons": [
+      "theory paper cites this measurement"
+     ]
+    },
+    {
+     "id": "nucl-ex/0009011",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -77369,7 +77379,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0305013",
+     "id": "nucl-ex/0210015",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -78805,11 +78815,11 @@
      ]
     },
     {
-     "id": "nucl-ex/0307022",
+     "id": "nucl-ex/0204005",
      "score": 7.16,
      "reasons": [
       "theory paper cites this measurement",
-      "17 shared references"
+      "15 shared references"
      ]
     }
    ]
@@ -83337,7 +83347,8 @@
       "14 shared references"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "nucl-th/0305030",
@@ -83852,14 +83863,14 @@
      ]
     },
     {
-     "id": "hep-ex/0007036",
+     "id": "nucl-ex/0108016",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "inspire:537897",
+     "id": "nucl-ex/0106006",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -84778,14 +84789,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0203016",
+     "id": "nucl-ex/0210033",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "nucl-ex/0210033",
+     "id": "nucl-ex/0203016",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -86807,7 +86818,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0009011",
+     "id": "nucl-ex/0106004",
      "score": 7.5,
      "reasons": [
       "theory paper cites this measurement",
@@ -86815,7 +86826,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0106004",
+     "id": "nucl-ex/0009011",
      "score": 7.5,
      "reasons": [
       "theory paper cites this measurement",
@@ -87566,7 +87577,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0009011",
+     "id": "nucl-ex/0109003",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -87574,7 +87585,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0109003",
+     "id": "nucl-ex/0009011",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -87923,7 +87934,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0104015",
+     "id": "hep-ex/0007036",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
@@ -88210,7 +88221,8 @@
       "observables: Elliptic flow v2"
      ]
     }
-   ]
+   ],
+   "doi_checked": "2026-12-11"
   },
   {
    "id": "gr-qc/0110047",
@@ -88592,7 +88604,7 @@
      ]
     },
     {
-     "id": "nucl-ex/0104015",
+     "id": "hep-ex/0007036",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -88600,7 +88612,7 @@
      ]
     },
     {
-     "id": "hep-ex/0007036",
+     "id": "nucl-ex/0104015",
      "score": 8.0,
      "reasons": [
       "theory paper cites this measurement",
@@ -88917,14 +88929,14 @@
      ]
     },
     {
-     "id": "nucl-ex/0104015",
+     "id": "hep-ex/0007036",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
      ]
     },
     {
-     "id": "hep-ex/0007036",
+     "id": "nucl-ex/0104015",
      "score": 6.0,
      "reasons": [
       "theory paper cites this measurement"
