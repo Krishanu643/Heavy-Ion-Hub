@@ -1,0 +1,7 @@
+# local API response cache (development)
+.cache/
+__pycache__/
+*.pyc
+data/*.tmp
+_site/
+.DS_Store

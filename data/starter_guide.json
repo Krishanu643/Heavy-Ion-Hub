@@ -1,0 +1,397 @@
+{
+ "_comment": "Edit freely. Every entry may carry: title, authors, year, arxiv, doi, github, url, note. The site renders arXiv/PDF/DOI/GitHub buttons automatically. Run `python scripts/validate_data.py --check-links` after editing to verify arXiv IDs.",
+ "intro": {
+  "title": "Start From Scratch",
+  "text": "New to heavy-ion physics? Follow this path in order. Each step lists the core ideas, a few key formulas, and where to read more. When you are done, the daily feed will make a lot more sense — use the Theory ↔ Experiment links on each paper to see how models and measurements talk to each other."
+ },
+ "learning_path": [
+  {
+   "step": 1,
+   "title": "QCD and the phase diagram",
+   "summary": "Quantum Chromodynamics describes quarks and gluons. At low temperature they are confined inside hadrons; lattice QCD shows that at vanishing baryon density hadronic matter turns into a deconfined, chirally restored plasma through a smooth crossover around T_pc ≈ 155–158 MeV. At large baryon chemical potential μ_B a first-order transition ending in a critical point is conjectured — the target of the RHIC Beam Energy Scan, HADES, CBM and NICA.",
+   "concepts": [
+    "Asymptotic freedom & confinement",
+    "Chiral symmetry breaking/restoration",
+    "Crossover vs. first-order transition",
+    "(T, μ_B) phase diagram",
+    "QCD critical point"
+   ],
+   "formulas": [
+    "α_s(Q²) ≈ 12π / [(33 − 2n_f) ln(Q²/Λ²_QCD)]",
+    "T_pc ≈ 156.5 ± 1.5 MeV (lattice, μ_B = 0)"
+   ],
+   "resources": [
+    {
+     "title": "Heavy Ion Collisions: The Big Picture, and the Big Questions",
+     "authors": "Busza, Rajagopal, van der Schee",
+     "year": 2018,
+     "arxiv": "1802.04801",
+     "doi": "10.1146/annurev-nucl-101917-020852"
+    },
+    {
+     "title": "Chiral crossover in QCD at zero and non-zero chemical potentials (HotQCD)",
+     "authors": "HotQCD Collaboration",
+     "year": 2019,
+     "arxiv": "1812.08235",
+     "doi": "10.1016/j.physletb.2019.05.013"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "title": "The Quark–Gluon Plasma",
+   "summary": "Colliding heavy nuclei at RHIC and the LHC creates droplets of QGP with energy densities far above that of a proton. Its key discovery (RHIC, 2005) is that it behaves like a nearly perfect liquid rather than a weakly interacting gas. Classic signatures: collective flow, jet quenching, strangeness enhancement, quarkonium suppression and thermal electromagnetic radiation.",
+   "concepts": [
+    "Perfect liquid",
+    "Hard vs. soft probes",
+    "Strangeness enhancement",
+    "Quarkonium (sequential) suppression",
+    "Thermal photons & dileptons"
+   ],
+   "formulas": [
+    "ε_QGP ≳ 1 GeV/fm³",
+    "Stefan–Boltzmann: ε/T⁴ = (π²/30)(16 + 21 n_f/2)"
+   ],
+   "resources": [
+    {
+     "title": "Formation of dense partonic matter in relativistic nucleus-nucleus collisions at RHIC (PHENIX white paper)",
+     "authors": "PHENIX Collaboration",
+     "year": 2005,
+     "arxiv": "nucl-ex/0410003",
+     "doi": "10.1016/j.nuclphysa.2005.03.086"
+    },
+    {
+     "title": "Experimental and Theoretical Challenges in the Search for the Quark Gluon Plasma (STAR white paper)",
+     "authors": "STAR Collaboration",
+     "year": 2005,
+     "arxiv": "nucl-ex/0501009",
+     "doi": "10.1016/j.nuclphysa.2005.03.085"
+    },
+    {
+     "title": "The ALICE experiment: a journey through QCD",
+     "authors": "ALICE Collaboration",
+     "year": 2024,
+     "arxiv": "2211.04384",
+     "doi": "10.1140/epjc/s10052-024-12935-y"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Relativistic kinematics",
+   "summary": "Heavy-ion results are quoted in terms of transverse momentum, rapidity and pseudorapidity, and the centre-of-mass energy per nucleon pair √s_NN. Rapidity is additive under longitudinal boosts, which is why spectra are shown versus y or η.",
+   "concepts": [
+    "Four-momentum & invariant mass",
+    "Transverse momentum p_T, transverse mass m_T",
+    "Rapidity y vs. pseudorapidity η",
+    "√s_NN and fixed-target vs. collider kinematics"
+   ],
+   "formulas": [
+    "y = ½ ln[(E + p_z)/(E − p_z)]",
+    "η = −ln tan(θ/2)",
+    "m_T = √(p_T² + m²),  E = m_T cosh y",
+    "√s_NN = √(2 m_N² + 2 m_N E_lab)  (fixed target)"
+   ],
+   "resources": [
+    {
+     "title": "Introduction to High-Energy Heavy-Ion Collisions (Ch. 1–2)",
+     "authors": "Cheuk-Yin Wong",
+     "year": 1994,
+     "doi": "10.1142/1128"
+    },
+    {
+     "title": "PDG Review: Kinematics",
+     "authors": "Particle Data Group",
+     "url": "https://pdg.lbl.gov/"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Centrality and Glauber geometry",
+   "summary": "The impact parameter b cannot be measured directly. Experiments classify events into centrality classes using multiplicity or forward energy, and the Glauber model maps these classes onto geometry: the number of participating nucleons N_part, the number of binary collisions N_coll, and the initial-state eccentricities ε_n that drive flow.",
+   "concepts": [
+    "Woods–Saxon nuclear density",
+    "Optical vs. Monte Carlo Glauber",
+    "N_part, N_coll scaling",
+    "Eccentricities ε_n and their fluctuations",
+    "Initial-condition models (TRENTo, IP-Glasma)"
+   ],
+   "formulas": [
+    "ρ(r) = ρ₀ / [1 + exp((r − R)/a)]",
+    "N_coll = σ_NN^inel T_AB(b)",
+    "ε_n = |⟨r^n e^{inφ}⟩| / ⟨r^n⟩"
+   ],
+   "resources": [
+    {
+     "title": "Glauber Modeling in High Energy Nuclear Collisions",
+     "authors": "Miller, Reygers, Sanders, Steinberg",
+     "year": 2007,
+     "arxiv": "nucl-ex/0701025",
+     "doi": "10.1146/annurev.nucl.57.090506.123020"
+    },
+    {
+     "title": "Alternative ansatz to wounded nucleon and binary collision scaling in high-energy nuclear collisions (TRENTo)",
+     "authors": "Moreland, Bernhard, Bass",
+     "year": 2015,
+     "arxiv": "1412.4708",
+     "doi": "10.1103/PhysRevC.92.011901"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Bjorken evolution and the space-time picture",
+   "summary": "Bjorken's boost-invariant picture describes the longitudinally expanding fireball: pre-equilibrium → hydrodynamic QGP → hadronization → chemical and kinetic freeze-out. It gives a simple estimate of the initial energy density from the measured transverse energy.",
+   "concepts": [
+    "Proper time τ and space-time rapidity η_s",
+    "Boost invariance",
+    "Thermalization time τ₀",
+    "Chemical vs. kinetic freeze-out"
+   ],
+   "formulas": [
+    "ε_Bj = (1/(τ₀ A_⊥)) dE_T/dy",
+    "Ideal Bjorken flow: ε(τ) ∝ τ^(−4/3),  T(τ) ∝ τ^(−1/3)"
+   ],
+   "resources": [
+    {
+     "title": "Highly relativistic nucleus-nucleus collisions: The central rapidity region",
+     "authors": "J. D. Bjorken",
+     "year": 1983,
+     "doi": "10.1103/PhysRevD.27.140"
+    },
+    {
+     "title": "Phenomenology of Ultra-Relativistic Heavy-Ion Collisions",
+     "authors": "Wojciech Florkowski",
+     "year": 2010,
+     "doi": "10.1142/7396"
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Collective flow and relativistic hydrodynamics",
+   "summary": "Pressure gradients convert the spatial anisotropy of the initial state into momentum anisotropy, measured as Fourier harmonics v_n of the azimuthal particle distribution. Viscous hydrodynamics reproduces the data only with a very small shear viscosity to entropy ratio η/s, close to the holographic bound 1/4π. Modern work uses Bayesian inference to extract η/s(T) and ζ/s(T).",
+   "concepts": [
+    "Fourier decomposition and v_n",
+    "Event-plane, cumulant and scalar-product methods",
+    "Israel–Stewart / second-order viscous hydro",
+    "η/s and ζ/s",
+    "Bayesian parameter estimation",
+    "Hadronic afterburners"
+   ],
+   "formulas": [
+    "dN/dφ ∝ 1 + 2 Σ_n v_n cos[n(φ − Ψ_n)]",
+    "∂_μ T^{μν} = 0",
+    "η/s ≥ 1/(4π)  (KSS)",
+    "v_n ≈ κ_n ε_n  (n = 2, 3)"
+   ],
+   "resources": [
+    {
+     "title": "Collective flow and viscosity in relativistic heavy-ion collisions",
+     "authors": "Heinz & Snellings",
+     "year": 2013,
+     "arxiv": "1301.2826",
+     "doi": "10.1146/annurev-nucl-102212-170540"
+    },
+    {
+     "title": "Relativistic Fluid Dynamics In and Out of Equilibrium",
+     "authors": "P. Romatschke & U. Romatschke",
+     "year": 2019,
+     "arxiv": "1712.05815",
+     "doi": "10.1017/9781108651998"
+    },
+    {
+     "title": "Viscosity in strongly interacting quantum field theories from black hole physics (KSS bound)",
+     "authors": "Kovtun, Son, Starinets",
+     "year": 2005,
+     "arxiv": "hep-th/0405231",
+     "doi": "10.1103/PhysRevLett.94.111601"
+    },
+    {
+     "title": "Applying Bayesian parameter estimation to relativistic heavy-ion collisions",
+     "authors": "Bernhard et al.",
+     "year": 2016,
+     "arxiv": "1605.03954",
+     "doi": "10.1103/PhysRevC.94.024907"
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Jet quenching and hard probes",
+   "summary": "High-p_T partons produced in the initial hard scatterings lose energy traversing the QGP through gluon radiation and elastic collisions. The resulting suppression of high-p_T hadrons and jets (R_AA < 1), dijet imbalance and modified jet substructure measure the medium's transport properties such as the jet transport coefficient q̂.",
+   "concepts": [
+    "Nuclear modification factor R_AA",
+    "Radiative (BDMPS-Z) vs. collisional energy loss",
+    "Jet transport coefficient q̂",
+    "Dijet & γ-jet imbalance",
+    "Jet substructure and medium response",
+    "Heavy-quark energy loss (dead-cone)"
+   ],
+   "formulas": [
+    "R_AA(p_T) = (1/⟨N_coll⟩) (dN_AA/dp_T) / (dN_pp/dp_T)",
+    "ΔE_rad ∝ α_s q̂ L²  (BDMPS)"
+   ],
+   "resources": [
+    {
+     "title": "The theory and phenomenology of perturbative QCD based jet quenching",
+     "authors": "Majumder & van Leeuwen",
+     "year": 2011,
+     "arxiv": "1002.2206",
+     "doi": "10.1016/j.ppnp.2010.09.001"
+    },
+    {
+     "title": "Observation of a Centrality-Dependent Dijet Asymmetry in Lead-Lead Collisions at √s_NN = 2.76 TeV",
+     "authors": "ATLAS Collaboration",
+     "year": 2010,
+     "arxiv": "1011.6182",
+     "doi": "10.1103/PhysRevLett.105.252303"
+    },
+    {
+     "title": "Observation and studies of jet quenching in PbPb collisions at √s_NN = 2.76 TeV",
+     "authors": "CMS Collaboration",
+     "year": 2011,
+     "arxiv": "1102.1957",
+     "doi": "10.1103/PhysRevC.84.024906"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "title": "Frontiers: where the field is going",
+   "summary": "Once the basics are in place, explore the active frontiers: spin polarization and vorticity, the chiral magnetic effect, collectivity in small systems, the QCD critical point search, heavy flavour and quarkonia, and the physics programme of sPHENIX, LHC Run 3/4 and FAIR.",
+   "concepts": [
+    "Global Λ polarization & spin alignment",
+    "Chiral magnetic effect and isobar collisions",
+    "Small-system collectivity",
+    "Net-proton fluctuations",
+    "Heavy-flavour transport"
+   ],
+   "formulas": [
+    "P_Λ ≈ ½ (ω/T)  (thermal vorticity, leading order)"
+   ],
+   "resources": [
+    {
+     "title": "Global Λ hyperon polarization in nuclear collisions",
+     "authors": "STAR Collaboration",
+     "year": 2017,
+     "arxiv": "1701.06657",
+     "doi": "10.1038/nature23004"
+    },
+    {
+     "title": "Search for the chiral magnetic effect with isobar collisions at √s_NN = 200 GeV",
+     "authors": "STAR Collaboration",
+     "year": 2022,
+     "arxiv": "2109.00131",
+     "doi": "10.1103/PhysRevC.105.014901"
+    },
+    {
+     "title": "Enhanced production of multi-strange hadrons in high-multiplicity proton–proton collisions",
+     "authors": "ALICE Collaboration",
+     "year": 2017,
+     "arxiv": "1606.07424",
+     "doi": "10.1038/nphys4111"
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "title": "Heavy Ion Collisions: The Big Picture, and the Big Questions",
+   "authors": "W. Busza, K. Rajagopal, W. van der Schee",
+   "year": 2018,
+   "arxiv": "1802.04801",
+   "doi": "10.1146/annurev-nucl-101917-020852",
+   "note": "The best first read: a broad, physical overview of the whole field."
+  },
+  {
+   "title": "The ALICE Experiment: A Journey Through QCD",
+   "authors": "ALICE Collaboration",
+   "year": 2024,
+   "arxiv": "2211.04384",
+   "doi": "10.1140/epjc/s10052-024-12935-y",
+   "note": "Comprehensive summary of what LHC Runs 1–2 taught us about the QGP."
+  },
+  {
+   "title": "Collective Flow and Viscosity in Relativistic Heavy-Ion Collisions",
+   "authors": "U. Heinz, R. Snellings",
+   "year": 2013,
+   "arxiv": "1301.2826",
+   "doi": "10.1146/annurev-nucl-102212-170540",
+   "note": "Flow observables, methods and what they say about η/s."
+  },
+  {
+   "title": "Relativistic Fluid Dynamics In and Out of Equilibrium",
+   "authors": "P. Romatschke, U. Romatschke",
+   "year": 2017,
+   "arxiv": "1712.05815",
+   "doi": "10.1017/9781108651998",
+   "note": "Modern hydrodynamics, attractors and kinetic theory."
+  },
+  {
+   "title": "Glauber Modeling in High Energy Nuclear Collisions",
+   "authors": "M. L. Miller, K. Reygers, S. J. Sanders, P. Steinberg",
+   "year": 2007,
+   "arxiv": "nucl-ex/0701025",
+   "doi": "10.1146/annurev.nucl.57.090506.123020",
+   "note": "Standard reference for centrality, N_part and N_coll."
+  }
+ ],
+ "textbooks": [
+  {
+   "title": "Phenomenology of Ultra-Relativistic Heavy-Ion Collisions",
+   "authors": "Wojciech Florkowski",
+   "year": 2010,
+   "doi": "10.1142/7396",
+   "note": "Graduate-level: thermodynamics, hydrodynamics, freeze-out and HBT."
+  },
+  {
+   "title": "Introduction to High-Energy Heavy-Ion Collisions",
+   "authors": "Cheuk-Yin Wong",
+   "year": 1994,
+   "doi": "10.1142/1128",
+   "note": "Classic introduction: kinematics, Glauber, string models, QGP signatures."
+  },
+  {
+   "title": "Relativistic Fluid Dynamics In and Out of Equilibrium",
+   "authors": "Paul Romatschke, Ulrike Romatschke",
+   "year": 2019,
+   "arxiv": "1712.05815",
+   "doi": "10.1017/9781108651998",
+   "note": "Cambridge Monographs on Mathematical Physics; free on arXiv."
+  }
+ ],
+ "software": {
+  "description": "The standard open-source simulation chain for bulk observables: an initial-state model feeds a viscous hydrodynamics code, whose particlized output is passed to a hadronic transport afterburner. JETSCAPE wraps these stages (plus jet energy loss) into one modular framework.",
+  "pipeline": [
+   {
+    "stage": "Initial State",
+    "name": "TRENTo",
+    "github": "https://github.com/Duke-QCD/trento",
+    "description": "Parametric initial-condition model (reduced-thickness ansatz) generating event-by-event entropy profiles.",
+    "arxiv": "1412.4708",
+    "doi": "10.1103/PhysRevC.92.011901"
+   },
+   {
+    "stage": "Hydrodynamics",
+    "name": "MUSIC",
+    "github": "https://github.com/MUSIC-fluid/MUSIC",
+    "description": "3+1D relativistic viscous hydrodynamics with shear and bulk viscosity and a lattice-QCD equation of state."
+   },
+   {
+    "stage": "Afterburner",
+    "name": "SMASH",
+    "github": "https://github.com/smash-transport/smash",
+    "description": "Hadronic transport (Boltzmann) approach for the dilute hadronic stage: rescattering and resonance decays."
+   }
+  ],
+  "frameworks": [
+   {
+    "name": "JETSCAPE",
+    "github": "https://github.com/JETSCAPE/JETSCAPE",
+    "description": "End-to-end modular event generator: initial state → pre-equilibrium → hydro → jet energy loss → hadronization → afterburner, with Bayesian-analysis tooling."
+   }
+  ]
+ }
+}

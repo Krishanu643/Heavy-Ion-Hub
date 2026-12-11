@@ -1,0 +1,157 @@
+# Heavy-Ion Physics Hub
+
+A static, auto-updating website that aggregates heavy-ion physics papers daily from
+**arXiv** and **INSPIRE-HEP**. It classifies each paper as Theory / Experiment /
+Phenomenology / Review, **links theory papers to the experimental measurements they
+describe (and vice versa)**, and includes a "Start Here" learning path for newcomers.
+
+- No server and no build step: plain HTML/CSS/JS plus JSON data files.
+- The Python pipeline uses only the standard library (Python ≥ 3.10).
+- A GitHub Action fetches new papers Tuesday–Saturday at 02:30 UTC and deploys to GitHub Pages.
+
+---
+
+## Project layout
+
+```
+index.html                  page shell (Feed, Paper, Start Here, About views + footer)
+css/style.css               all styling; colours are CSS variables at the top
+js/app.js                   all front-end logic (filters, cards, links drawer, guide)
+data/
+  papers.json               paper archive (generated, loaded by the site)
+  meta.json                 filter definitions, counts, timestamps (generated)
+  references.json           INSPIRE reference lists, used for linking (generated, not deployed)
+  starter_guide.json        "Start Here" content (EDIT BY HAND)
+scripts/
+  fetch_papers.py           entry point: --daily / --backfill / --relink-only / --test
+  validate_data.py          sanity checks (+ --check-links to verify guide arXiv IDs/DOIs)
+  hic/
+    config.py               <<< ALL SETTINGS: search terms, tags, facilities, linking weights
+    arxiv_api.py            arXiv Atom API client/parser
+    inspire_api.py          INSPIRE-HEP REST client/parser
+    tagging.py              relevance filter, feature extraction, classification
+    linking.py              Theory <-> Experiment linking engine
+    records.py              paper schema + merge logic
+    bibtex.py               BibTeX generation
+    store.py                JSON read/write + meta.json
+    net.py                  rate-limited HTTP client with local cache
+.github/workflows/daily_update.yml   schedule, commit, deploy
+```
+
+---
+
+## Run locally
+
+```bash
+python3 scripts/fetch_papers.py --test        # small cached fetch (development)
+python3 -m http.server 8000                   # then open http://localhost:8000
+```
+
+The site must be served over HTTP. Opening `index.html` directly (`file://`) blocks the data loading.
+
+### Pipeline modes
+
+| Command | What it does |
+|---|---|
+| `fetch_papers.py` / `--daily` | arXiv submissions from the last 5 days, plus INSPIRE recent records. Merges into `data/` (never deletes). Also re-checks up to 150 unpublished papers for new DOIs/journal refs. |
+| `--backfill` | Milestone papers, the last 45 days of arXiv, and the top-cited heavy-ion papers per year (2000–now) from INSPIRE. |
+| `--backfill --years 2015-2020` | Backfill only those years. |
+| `--relink-only` | **No network.** Re-tags, re-classifies and re-links stored papers. Run this after editing `config.py`. |
+| `--prune` | Also delete stored papers that no longer pass the relevance filter. |
+| `--test` | Smaller batch sizes (combine with `--daily` or `--backfill`). |
+| `--no-cache` | Skip the local response cache in `.cache/` (CI uses this). |
+
+API etiquette is enforced in `net.py`: ≥ 3.5 s between arXiv requests, ≥ 1 s between INSPIRE
+requests, retries with back-off on 429/5xx, and responses cached for 20 h during development.
+
+---
+
+## Deploy to GitHub Pages (one time)
+
+1. Create a GitHub repository and push this folder:
+   ```bash
+   git init && git add . && git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/<you>/<repo>.git
+   git push -u origin main
+   ```
+2. In the repo, go to **Settings → Pages → Source: GitHub Actions**.
+3. Go to **Settings → Actions → General → Workflow permissions: Read and write**.
+4. In the **Actions** tab, open **Daily update & deploy** and click **Run workflow** (mode `daily`).
+
+After that the site updates itself. Pushing code changes also redeploys.
+Manual modes in *Run workflow*: `daily`, `backfill`, `relink` (after config edits) and `deploy-only`.
+
+---
+
+## How to update things later
+
+| I want to… | Edit | Then |
+|---|---|---|
+| Catch more or fewer papers | `ARXIV_SEARCH_PHRASES`, `RELEVANCE_PATTERNS`, `RELEVANCE_THRESHOLD` in `scripts/hic/config.py` | `fetch_papers.py --relink-only --prune` (re-filters stored data) |
+| Add an experiment (e.g. ePIC, MPD) | `EXPERIMENTS` (+ `EXPERIMENT_FILTERS` to show a button) | `--relink-only` |
+| Add a facility filter button | `FACILITIES` | `--relink-only` (the button appears automatically) |
+| Add or rename a subfield tag | `SUBFIELDS` | `--relink-only` |
+| Teach the linker a new observable | `OBSERVABLES` (label + regex) | `--relink-only` |
+| Make links stricter or looser | `LINKING` (`min_score`, weights, `max_links`) | `--relink-only` |
+| Change Theory/Experiment rules | `EXPERIMENTAL_CATEGORIES`, `REVIEW_PATTERN`, … in `config.py`; logic in `tagging.classify` | `--relink-only` |
+| Add a landmark paper | `MILESTONE_ARXIV_IDS` | `--backfill` (or wait for the next manual backfill) |
+| Edit the learning path, reviews, textbooks, software | `data/starter_guide.json` | `validate_data.py --check-links` |
+| Change the update schedule | `cron:` line in `.github/workflows/daily_update.yml` | commit |
+| Change colours or layout | CSS variables at the top of `css/style.css` | refresh |
+| Change page size, "NEW" badge rules, type buttons | `CONFIG` at the top of `js/app.js` | refresh |
+| Show a new paper field on cards | add it in `records.py` / `tagging.tag`, render it in `cardHTML()` in `js/app.js` | `--relink-only` |
+
+Always finish with `python3 scripts/validate_data.py`. CI runs it too and refuses to deploy broken data.
+
+---
+
+## How classification and linking work
+
+**Classification** (`tagging.classify`, first matching rule wins):
+1. **Review**: INSPIRE document type review/lectures/book, review words in the title, or a review journal.
+2. **Experiment**: authored by a collaboration, primary category `nucl-ex`/`hep-ex`, or a large author list.
+3. **Theory**: primary category `nucl-th`/`hep-th` (also `hep-ph` without explicit data comparison).
+4. **Phenomenology**: `hep-ph` papers whose abstract explicitly compares to data.
+
+**Linking** (`linking.py`): each paper gets feature sets: observables, collision systems,
+beam energies, experiments and subfields. Every theory-like/experiment pair that shares an
+observable, or where one cites the other on INSPIRE, is scored:
+
+```
+score = 3·#observables + 2·#systems + 2·#energies (with a shared system)
+      + 1.5·[theory mentions the experiment] + 0.5·#subfields
+      + 6·[one cites the other] + 4·5·Jaccard(reference lists)
+```
+
+The top 6 counterparts with score ≥ 6 are stored in `related_papers`, with human-readable
+`reasons` that the website shows in the "Linked papers" drawer.
+
+---
+
+## Data schema (one entry in `papers.json`)
+
+```jsonc
+{
+  "id": "1701.06657",              // arXiv ID, or "inspire:<recid>" if no arXiv
+  "title": "...", "authors": ["..."], "author_count": 347,
+  "collaborations": ["STAR"], "abstract": "...",
+  "submitted": "2017-01-23", "primary_category": "nucl-ex", "categories": [...],
+  "doi": "10.1038/nature23004", "journal_ref": "Nature 548 (2017) 62",
+  "inspire_id": "1510474", "texkey": "STAR:2017ckg", "citation_count": 1172,
+  "urls": { "abs": "...", "pdf": "...", "doi": "...", "inspire": "...", "bibtex": "..." },
+  "bibtex": "@article{...}",
+  "type": "experiment", "type_reason": "authored by STAR collaboration",
+  "experiments": ["STAR"], "facilities": ["RHIC"], "subfields": ["hydro", "spin"],
+  "observables": ["lambda_pol", "spin_align"], "systems": [], "energies": [],
+  "related_papers": [{ "id": "...", "score": 15.4, "reasons": ["..."] }],
+  "milestone": true, "first_seen": "2026-12-11", "doi_checked": "2026-12-11"
+}
+```
+
+---
+
+## Acknowledgements
+
+Thank you to arXiv for use of its open access interoperability.
+Metadata is also provided by [INSPIRE-HEP](https://inspirehep.net) under CC0.

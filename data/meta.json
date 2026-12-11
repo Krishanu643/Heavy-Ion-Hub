@@ -1,0 +1,191 @@
+{
+ "generated_at": "2026-12-11T05:54:40Z",
+ "last_daily_update": "2026-12-11T05:49:33Z",
+ "last_backfill": "2026-12-11T05:52:08Z",
+ "latest_submission": "2026-12-10",
+ "total_papers": 913,
+ "counts_by_type": {
+  "experiment": 380,
+  "phenomenology": 14,
+  "theory": 443,
+  "review": 76
+ },
+ "with_doi": 728,
+ "with_links": 785,
+ "facilities": [
+  {
+   "key": "RHIC",
+   "label": "RHIC",
+   "count": 348
+  },
+  {
+   "key": "LHC",
+   "label": "LHC",
+   "count": 307
+  },
+  {
+   "key": "FAIR/GSI",
+   "label": "FAIR / CBM / HADES",
+   "count": 21
+  },
+  {
+   "key": "SPS",
+   "label": "SPS / NA61",
+   "count": 40
+  },
+  {
+   "key": "NICA",
+   "label": "NICA",
+   "count": 1
+  },
+  {
+   "key": "EIC",
+   "label": "EIC",
+   "count": 5
+  }
+ ],
+ "experiments": [
+  {
+   "key": "STAR",
+   "label": "STAR",
+   "count": 97
+  },
+  {
+   "key": "PHENIX",
+   "label": "PHENIX",
+   "count": 44
+  },
+  {
+   "key": "sPHENIX",
+   "label": "sPHENIX",
+   "count": 0
+  },
+  {
+   "key": "ALICE",
+   "label": "ALICE",
+   "count": 149
+  },
+  {
+   "key": "CMS",
+   "label": "CMS",
+   "count": 23
+  },
+  {
+   "key": "ATLAS",
+   "label": "ATLAS",
+   "count": 16
+  },
+  {
+   "key": "LHCb",
+   "label": "LHCb",
+   "count": 0
+  },
+  {
+   "key": "HADES",
+   "label": "HADES",
+   "count": 5
+  },
+  {
+   "key": "CBM",
+   "label": "CBM",
+   "count": 1
+  },
+  {
+   "key": "NA61/SHINE",
+   "label": "NA61/SHINE",
+   "count": 1
+  }
+ ],
+ "subfields": [
+  {
+   "key": "hydro",
+   "label": "Hydrodynamics & Flow",
+   "count": 362
+  },
+  {
+   "key": "jets",
+   "label": "Jets & Energy Loss",
+   "count": 217
+  },
+  {
+   "key": "heavy_flavor",
+   "label": "Heavy Flavor & Quarkonia",
+   "count": 138
+  },
+  {
+   "key": "spin",
+   "label": "Spin & Vorticity",
+   "count": 91
+  },
+  {
+   "key": "em_fields",
+   "label": "EM Fields & Chiral Effects",
+   "count": 77
+  },
+  {
+   "key": "small",
+   "label": "Small Systems",
+   "count": 91
+  },
+  {
+   "key": "phase_diagram",
+   "label": "QCD Phase Diagram & Fluctuations",
+   "count": 121
+  },
+  {
+   "key": "em_probes",
+   "label": "Photons & Dileptons",
+   "count": 36
+  },
+  {
+   "key": "initial_state",
+   "label": "Initial State & Glauber",
+   "count": 152
+  },
+  {
+   "key": "hadronization",
+   "label": "Hadronization & Femtoscopy",
+   "count": 211
+  }
+ ],
+ "observables": {
+  "v1": "Directed flow v1",
+  "v2": "Elliptic flow v2",
+  "v3": "Triangular flow v3",
+  "vn_fluct": "Flow fluctuations / correlations",
+  "eta_s": "Shear viscosity η/s",
+  "zeta_s": "Bulk viscosity ζ/s",
+  "raa": "Nuclear modification R_AA",
+  "jet_sub": "Jet substructure",
+  "dijet": "Dijet / γ-jet imbalance",
+  "jet_v2": "High-pT anisotropy",
+  "lambda_pol": "Λ / hyperon polarization",
+  "spin_align": "Vector-meson spin alignment",
+  "cme": "CME / charge separation",
+  "jpsi": "J/ψ & charmonium",
+  "upsilon": "Υ & bottomonium",
+  "d_meson": "Open charm (D mesons, Λc)",
+  "b_hadron": "Open beauty",
+  "hf_flow": "Heavy-flavour flow",
+  "net_proton": "Net-proton / conserved-charge cumulants",
+  "hbt": "Femtoscopy / HBT",
+  "light_nuclei": "Light (hyper)nuclei",
+  "strangeness": "Strangeness",
+  "dilepton": "Dileptons",
+  "photon": "Direct / thermal photons",
+  "multiplicity": "Multiplicity / particle spectra",
+  "mean_pt": "Mean p_T / radial flow",
+  "ridge": "Ridge / long-range correlations",
+  "upc": "Ultra-peripheral / photonuclear",
+  "eos": "Equation of state",
+  "freezeout": "Freeze-out / hadrochemistry"
+ },
+ "last_run": {
+  "mode": "relink",
+  "at": "2026-12-11T05:54:40Z",
+  "added": 0,
+  "updated": 0,
+  "rejected": 0,
+  "pruned": 2
+ }
+}

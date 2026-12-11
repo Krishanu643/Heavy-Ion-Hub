@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heavy-Ion Physics Hub</title>
+  <meta name="description" content="Daily preprint aggregator and learning hub for relativistic heavy-ion physics: QGP, flow, jets, heavy flavour, spin, with Theory ↔ Experiment links.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='38' cy='50' r='26' fill='%23e8590c' opacity='.85'/><circle cx='62' cy='50' r='26' fill='%231c7ed6' opacity='.85'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- KaTeX renders LaTeX in titles/abstracts. Optional: the site works without it. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    // apply saved theme before first paint (avoids a flash)
+    (function () { var t = localStorage.getItem("hic-theme"); if (t) document.documentElement.dataset.theme = t; })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#feed" aria-label="Heavy-Ion Physics Hub home">
+        <span class="brand-logo" aria-hidden="true"><i></i><i></i></span>
+        <span class="brand-text"><strong>Heavy-Ion Physics Hub</strong><small id="brand-stats">Daily preprints · Theory ↔ Experiment</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#feed" data-view="feed">Feed</a>
+        <a href="#start" data-view="start">Start Here</a>
+        <a href="#about" data-view="about">About</a>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- ===================== VIEW 1: FEED ===================== -->
+    <section id="view-feed" class="view" aria-labelledby="feed-heading">
+      <h1 id="feed-heading" class="visually-hidden">Daily Feed &amp; Archive</h1>
+      <div class="feed-layout">
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <button type="button" class="link-btn" id="reset-filters">Reset</button>
+          </div>
+
+          <fieldset class="filter-group">
+            <legend>Date range</legend>
+            <div class="seg" id="f-range" role="radiogroup">
+              <button type="button" data-value="today">Latest</button>
+              <button type="button" data-value="week">Past week</button>
+              <button type="button" data-value="month">Past month</button>
+              <button type="button" data-value="year">Past year</button>
+              <button type="button" data-value="all">All-time</button>
+            </div>
+            <p class="hint" id="range-hint"></p>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Type</legend>
+            <div class="seg" id="f-type" role="radiogroup">
+              <button type="button" data-value="all">All</button>
+              <button type="button" data-value="theory">Theory</button>
+              <button type="button" data-value="experiment">Experiment</button>
+              <button type="button" data-value="review">Pheno / Review</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Facility</legend>
+            <div class="chips" id="f-facilities"></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Experiment</legend>
+            <div class="chips" id="f-experiments"></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Subfield</legend>
+            <div class="chips" id="f-subfields"></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Show only</legend>
+            <label class="check"><input type="checkbox" id="f-published"> Published (has DOI)</label>
+            <label class="check"><input type="checkbox" id="f-linked"> Has Theory ↔ Experiment links</label>
+            <label class="check"><input type="checkbox" id="f-milestone"> Milestone papers</label>
+          </fieldset>
+        </aside>
+
+        <div class="feed-main">
+          <div class="toolbar">
+            <div class="search">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+              <input id="search" type="search" placeholder="Search title, author, arXiv ID, DOI, collaboration…" aria-label="Search papers" autocomplete="off">
+              <kbd>/</kbd>
+            </div>
+            <div class="toolbar-row">
+              <button type="button" class="btn ghost filters-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+              <span id="result-count" class="muted" aria-live="polite"></span>
+              <label class="sort">Sort
+                <select id="sort">
+                  <option value="date">Newest first</option>
+                  <option value="cited">Most cited</option>
+                  <option value="links">Most linked</option>
+                </select>
+              </label>
+            </div>
+            <div id="active-filters" class="active-filters"></div>
+          </div>
+
+          <div id="paper-list" class="paper-list" aria-live="polite"></div>
+          <div id="list-sentinel" class="sentinel"></div>
+          <button type="button" id="load-more" class="btn ghost load-more" hidden>Load more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single paper (deep link: #paper/<id>) -->
+    <section id="view-paper" class="view" hidden>
+      <a href="#feed" class="back-link">← Back to feed</a>
+      <div id="paper-detail"></div>
+    </section>
+
+    <!-- ===================== VIEW 2: START HERE ===================== -->
+    <section id="view-start" class="view" hidden aria-labelledby="start-heading">
+      <div id="start-content"><p class="muted">Loading guide…</p></div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="view-about" class="view prose" hidden aria-labelledby="about-heading">
+      <h1 id="about-heading">About this hub</h1>
+      <p>This is a static, automatically updated aggregator for relativistic heavy-ion physics. Every weekday a GitHub Action queries the
+        <a href="https://info.arxiv.org/help/api/index.html" rel="noopener">arXiv API</a> and the
+        <a href="https://github.com/inspirehep/rest-api-doc" rel="noopener">INSPIRE-HEP REST API</a> across
+        <code>nucl-th</code>, <code>nucl-ex</code>, <code>hep-ph</code> and <code>hep-ex</code>, keeps the papers relevant to heavy-ion physics, and publishes them here.</p>
+      <h2>How papers are classified</h2>
+      <ul>
+        <li><span class="badge t-experiment">Experiment</span> authored by a collaboration (ALICE, STAR, CMS, …), primary category <code>nucl-ex</code>/<code>hep-ex</code>, or measurement language with a large author list.</li>
+        <li><span class="badge t-theory">Theory</span> primary category <code>nucl-th</code>/<code>hep-th</code>, or <code>hep-ph</code> without explicit data comparison.</li>
+        <li><span class="badge t-phenomenology">Phenomenology</span> <code>hep-ph</code> papers that explicitly confront models with data.</li>
+        <li><span class="badge t-review">Review</span> reviews, lectures, white papers, books or papers in review journals.</li>
+      </ul>
+      <h2>How Theory ↔ Experiment links work</h2>
+      <p>Each paper is scanned for observables (v<sub>2</sub>, R<sub>AA</sub>, Λ polarization, net-proton cumulants, …), collision systems (Au+Au, Pb+Pb, …) and beam energies (200 GeV, 5.02 TeV, …).
+        Theory and experiment papers sharing these features are scored, with a strong bonus when one cites the other on INSPIRE and a smaller one for overlapping reference lists.
+        The best matches appear in each card's <em>Linked papers</em> drawer together with the reasons for the match. Links are automatic: treat them as suggestions.</p>
+      <h2>Data</h2>
+      <p>The raw data is public: <a href="data/papers.json">papers.json</a>, <a href="data/meta.json">meta.json</a>, <a href="data/starter_guide.json">starter_guide.json</a>.</p>
+      <p id="about-stats" class="muted"></p>
+    </section>
+  </main>
+
+  <!-- ===================== VIEW 3: COMPLIANCE FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="ack">Thank you to arXiv for use of its open access interoperability.</p>
+      <p class="muted small">Metadata from <a href="https://arxiv.org" rel="noopener">arXiv</a> and <a href="https://inspirehep.net" rel="noopener">INSPIRE-HEP</a>. This site is not affiliated with arXiv or INSPIRE. Links point to the original records.</p>
+      <p class="muted small" id="timestamps">Loading update information…</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
