@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T10:28:31Z",
- "last_daily_update": "2026-12-11T10:28:31Z",
+ "generated_at": "2026-12-12T17:11:54Z",
+ "last_daily_update": "2026-12-12T17:11:54Z",
  "last_backfill": "2026-12-11T10:19:11Z",
  "latest_submission": "2026-12-10",
  "oldest_submission": "2000-01-01",
@@ -183,12 +183,12 @@
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-11T10:28:31Z",
+  "at": "2026-12-12T17:11:54Z",
   "added": 0,
-  "updated": 72,
+  "updated": 18,
   "rejected": 7,
   "pruned": 0,
-  "requests_network": 4,
+  "requests_network": 3,
   "requests_cached": 0
  },
  "shards": [
