@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-12T17:11:54Z",
- "last_daily_update": "2026-12-12T17:11:54Z",
+ "generated_at": "2026-12-15T21:59:08Z",
+ "last_daily_update": "2026-12-15T21:59:08Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-10",
+ "latest_submission": "2026-12-14",
  "oldest_submission": "2000-01-01",
- "total_papers": 16015,
+ "total_papers": 16022,
  "counts_by_type": {
-  "theory": 10797,
-  "experiment": 4431,
+  "theory": 10802,
+  "experiment": 4432,
   "review": 495,
-  "phenomenology": 292
+  "phenomenology": 293
  },
  "with_doi": 13670,
- "with_links": 13480,
+ "with_links": 13485,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5369
+   "count": 5370
   },
   {
    "key": "LHC",
    "label": "LHC",
-   "count": 5107
+   "count": 5109
   },
   {
    "key": "FAIR/GSI",
@@ -42,7 +42,7 @@
   {
    "key": "EIC",
    "label": "EIC",
-   "count": 98
+   "count": 99
   }
  ],
  "experiments": [
@@ -59,17 +59,17 @@
   {
    "key": "sPHENIX",
    "label": "sPHENIX",
-   "count": 40
+   "count": 41
   },
   {
    "key": "ALICE",
    "label": "ALICE",
-   "count": 1882
+   "count": 1883
   },
   {
    "key": "CMS",
    "label": "CMS",
-   "count": 449
+   "count": 450
   },
   {
    "key": "ATLAS",
@@ -101,27 +101,27 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5011
+   "count": 5012
   },
   {
    "key": "jets",
    "label": "Jets & Energy Loss",
-   "count": 3612
+   "count": 3613
   },
   {
    "key": "heavy_flavor",
    "label": "Heavy Flavor & Quarkonia",
-   "count": 2283
+   "count": 2285
   },
   {
    "key": "spin",
    "label": "Spin & Vorticity",
-   "count": 1191
+   "count": 1192
   },
   {
    "key": "em_fields",
    "label": "EM Fields & Chiral Effects",
-   "count": 1510
+   "count": 1511
   },
   {
    "key": "small",
@@ -136,7 +136,7 @@
   {
    "key": "em_probes",
    "label": "Photons & Dileptons",
-   "count": 840
+   "count": 841
   },
   {
    "key": "initial_state",
@@ -146,7 +146,7 @@
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3555
+   "count": 3557
   }
  ],
  "observables": {
@@ -183,10 +183,10 @@
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-12T17:11:54Z",
-  "added": 0,
-  "updated": 18,
-  "rejected": 7,
+  "at": "2026-12-15T21:59:08Z",
+  "added": 7,
+  "updated": 1,
+  "rejected": 6,
   "pruned": 0,
   "requests_network": 3,
   "requests_cached": 0
@@ -194,7 +194,7 @@
  "shards": [
   {
    "year": "2026",
-   "count": 939
+   "count": 946
   },
   {
    "year": "2025",
