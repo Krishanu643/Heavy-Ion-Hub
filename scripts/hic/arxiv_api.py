@@ -29,6 +29,13 @@ def build_search_query(phrases=None, categories=None) -> str:
     return f"({cats}) AND ({terms})"
 
 
+def build_research_query(spec: dict) -> str:
+    """One config.RESEARCH_QUERIES entry -> (cats) AND (group1 OR ...) AND (group2 OR ...)."""
+    cats = " OR ".join(f"cat:{c}" for c in spec["categories"])
+    groups = " AND ".join("(" + " OR ".join(f'abs:"{p}"' for p in g) + ")" for g in spec["all_of"])
+    return f"({cats}) AND {groups}"
+
+
 def parse_feed(xml_text: str) -> tuple[list[dict], int]:
     root = ET.fromstring(xml_text)
     total_el = root.find("opensearch:totalResults", NS)

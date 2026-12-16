@@ -20,6 +20,7 @@
   --review: #2b8a3e;
   --review-soft: #e6f4ea;
   --milestone: #b7791f;
+  --rel-high: #2b8a3e; --rel-mid: #1c7ed6; --rel-low: #e8890c; --rel-min: #adb5bd;
   --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
   --radius: 10px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -44,6 +45,7 @@
   --review: #5fc777;
   --review-soft: #19301f;
   --milestone: #e3b341;
+  --rel-high: #5fc777; --rel-mid: #5ea8f0; --rel-low: #f0a540; --rel-min: #5c6672;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4);
   color-scheme: dark;
 }
@@ -54,6 +56,7 @@
     --theory: #5ea8f0; --theory-soft: #172a3f; --experiment: #ff8a4c; --experiment-soft: #3a2216;
     --pheno: #a78bfa; --pheno-soft: #2a2140; --review: #5fc777; --review-soft: #19301f;
     --milestone: #e3b341; --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    --rel-high: #5fc777; --rel-mid: #5ea8f0; --rel-low: #f0a540; --rel-min: #5c6672;
     color-scheme: dark;
   }
 }
@@ -193,6 +196,17 @@ main { padding: 24px 20px 48px; min-height: 70vh; }
 .authors { font-size: 13.5px; color: var(--muted); }
 .pubinfo { font-size: 13px; margin-top: 3px; }
 .pubinfo .journal { color: var(--review); font-weight: 500; }
+/* "Relevance to my research" bar (thresholds: CONFIG.research.levels in js/app.js) */
+.relbar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; font-size: 12px; color: var(--muted); --rel: var(--rel-min); }
+.relbar.lvl-high { --rel: var(--rel-high); }
+.relbar.lvl-mid { --rel: var(--rel-mid); }
+.relbar.lvl-low { --rel: var(--rel-low); }
+.relbar-label { font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; }
+.relbar-track { position: relative; flex: 0 1 180px; min-width: 90px; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.relbar-fill { position: absolute; inset: 0 auto 0 0; background: var(--rel); border-radius: 999px; }
+.relbar-val { font-weight: 700; color: var(--rel); font-variant-numeric: tabular-nums; min-width: 3ch; }
+.relbar.lvl-min .relbar-val { color: var(--muted); }
+.relbar-topics { flex-basis: 100%; font-size: 11.5px; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 0; cursor: pointer; font-family: var(--font); }
 .tag:hover { color: var(--accent); }

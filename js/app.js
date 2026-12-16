@@ -31,11 +31,16 @@
     typeLabels: { theory: "Theory", experiment: "Experiment", phenomenology: "Phenomenology", review: "Review" },
     // which paper types each Type button matches
     typeGroups: { all: null, theory: ["theory", "phenomenology"], experiment: ["experiment"], review: ["phenomenology", "review"] },
+    // "Relevance to my research" bar (scores come from scripts/hic/config.py: RESEARCH_TOPICS)
+    research: {
+      levels: [75, 50, 25],     // bar colour steps: high / medium / low (below = minimal)
+      topicsOnCard: 3,          // matched topics listed under the bar on feed cards (all in single-paper view)
+    },
   };
 
   const DEFAULT_FILTERS = () => ({
     range: "all", type: "all", fac: new Set(), exp: new Set(), sub: new Set(),
-    q: "", sort: "date", pub: false, linked: false, ms: false,
+    q: "", sort: "date", pub: false, linked: false, ms: false, rel: 0,
   });
 
   // ------------------------------------------------------------------ state
@@ -187,6 +192,7 @@
     if (f.pub) q.set("pub", "1");
     if (f.linked) q.set("linked", "1");
     if (f.ms) q.set("ms", "1");
+    if (f.rel) q.set("rel", String(f.rel));
     const s = q.toString();
     return s ? "?" + s : "";
   }
@@ -201,6 +207,7 @@
     f.q = q.get("q") || "";
     f.sort = q.get("sort") || "date";
     f.pub = q.get("pub") === "1"; f.linked = q.get("linked") === "1"; f.ms = q.get("ms") === "1";
+    f.rel = Math.max(0, Math.min(100, parseInt(q.get("rel"), 10) || 0));
     return f;
   }
 
@@ -233,6 +240,15 @@
         applyFilters();
       });
     }
+    $("#f-rel").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      state.filters.rel = Number(b.dataset.value);
+      applyFilters();
+    });
+    const relLabel = state.meta.research?.label || "Relevance to my research";
+    $("#rel-legend").textContent = relLabel;
+    $("#sort option[value=research]").textContent = `Most relevant (${relLabel})`;
     for (const [id, key] of [["#f-published", "pub"], ["#f-linked", "linked"], ["#f-milestone", "ms"]]) {
       $(id).addEventListener("change", (e) => { state.filters[key] = e.target.checked; applyFilters(); });
     }
@@ -250,6 +266,7 @@
       if (group === "q") state.filters.q = "";
       else if (["range", "type"].includes(group)) state.filters[group] = "all";
       else if (["pub", "linked", "ms"].includes(group)) state.filters[group] = false;
+      else if (group === "rel") state.filters.rel = 0;
       else state.filters[group].delete(value);
       applyFilters();
     });
@@ -259,6 +276,7 @@
     const f = state.filters;
     $$("#f-range button").forEach((b) => b.setAttribute("aria-checked", b.dataset.value === f.range));
     $$("#f-type button").forEach((b) => b.setAttribute("aria-checked", b.dataset.value === f.type));
+    $$("#f-rel button").forEach((b) => b.setAttribute("aria-checked", Number(b.dataset.value) === f.rel));
     $$(".chips .chip").forEach((b) => b.setAttribute("aria-pressed", f[b.dataset.group].has(b.dataset.value)));
     $("#f-published").checked = f.pub; $("#f-linked").checked = f.linked; $("#f-milestone").checked = f.ms;
     $("#sort").value = f.sort;
@@ -279,6 +297,7 @@
     if (f.pub) pills.push(["pub", "1", "Published"]);
     if (f.linked) pills.push(["linked", "1", "Has links"]);
     if (f.ms) pills.push(["ms", "1", "Milestones"]);
+    if (f.rel) pills.push(["rel", String(f.rel), `Relevance ≥ ${f.rel}%`]);
     $("#active-filters").innerHTML = pills.map(([g, v, l]) =>
       `<button type="button" class="chip" data-group="${g}" data-value="${esc(v)}" title="Remove filter">${esc(l)} ✕</button>`).join("");
   }
@@ -295,6 +314,7 @@
     if (f.pub && !p.doi) return false;
     if (f.linked && !(p.related_papers || []).length) return false;
     if (f.ms && !p.milestone) return false;
+    if (f.rel && (p.research || 0) < f.rel) return false;
     if (f.fac.size && !(p.facilities || []).some((x) => f.fac.has(x))) return false;
     if (f.exp.size && ![...f.exp].some((x) => p._exps.has(x))) return false;
     if (f.sub.size && !(p.subfields || []).some((x) => f.sub.has(x))) return false;
@@ -314,6 +334,7 @@
       date: (a, b) => b._date - a._date,
       cited: (a, b) => (b.citation_count ?? -1) - (a.citation_count ?? -1) || b._date - a._date,
       links: (a, b) => (b.related_papers?.length || 0) - (a.related_papers?.length || 0) || b._date - a._date,
+      research: (a, b) => (b.research || 0) - (a.research || 0) || b._date - a._date,
     };
     res.sort(sorters[f.sort] || sorters.date);
     return res;
@@ -396,6 +417,24 @@
 
   const subLabel = (k) => (state.meta.subfields || []).find((x) => x.key === k)?.label || k;
   const obsLabel = (k) => (state.meta.observables || {})[k] || k;
+  const topicLabel = (k) => (state.meta.research?.topics || {})[k] || k;
+
+  /** Percentage bar: how close this paper is to my research (Hydro / MHD / causality & stability). */
+  function researchBarHTML(p, { allTopics = false } = {}) {
+    const pct = p.research || 0;
+    const [hi, mid, lo] = CONFIG.research.levels;
+    const lvl = pct >= hi ? "high" : pct >= mid ? "mid" : pct >= lo ? "low" : "min";
+    const topics = (p.research_topics || []).map(topicLabel);
+    const shown = allTopics ? topics : topics.slice(0, CONFIG.research.topicsOnCard);
+    const label = state.meta.research?.label || "Relevance to my research";
+    const tip = `${label}: ${pct}%` + (topics.length ? ` — matched: ${topics.join(", ")}` : " — no matching topics");
+    return `<div class="relbar lvl-${lvl}" title="${esc(tip)}">
+        <span class="relbar-label">${esc(label)}</span>
+        <span class="relbar-track" role="meter" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span class="relbar-fill" style="width:${pct}%"></span></span>
+        <span class="relbar-val">${pct}%</span>
+        ${shown.length ? `<span class="relbar-topics">${esc(shown.join(" · "))}${topics.length > shown.length ? " …" : ""}</span>` : ""}
+      </div>`;
+  }
 
   function linkButtons(p, { compact = false } = {}) {
     const u = p.urls || {};
@@ -435,6 +474,7 @@
         <div class="card-meta">${metaBadges}<span class="date" title="First submitted">${fmtDate(p.submitted)}</span></div>
         <h3><a href="#paper/${encodeURIComponent(p.id)}">${esc(p.title)}</a></h3>
         <div class="authors">${authorsText(p)}</div>
+        ${researchBarHTML(p, { allTopics: open })}
         ${pub.length ? `<div class="pubinfo">${pub.join(" · ")}</div>` : ""}
         ${tags ? `<div class="tags">${tags}</div>` : ""}
         <details class="abstract"${open ? " open" : ""}><summary>Abstract</summary><p class="abs-text">${p._full ? esc(p.abstract || "No abstract available.") : "Loading…"}</p></details>

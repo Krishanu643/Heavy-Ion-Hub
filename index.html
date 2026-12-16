@@ -70,6 +70,16 @@
           </fieldset>
 
           <fieldset class="filter-group">
+            <legend id="rel-legend">Relevance to my research</legend>
+            <div class="seg" id="f-rel" role="radiogroup" aria-labelledby="rel-legend">
+              <button type="button" data-value="0">Any</button>
+              <button type="button" data-value="25">≥ 25%</button>
+              <button type="button" data-value="50">≥ 50%</button>
+              <button type="button" data-value="75">≥ 75%</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
             <legend>Facility</legend>
             <div class="chips" id="f-facilities"></div>
           </fieldset>
@@ -107,6 +117,7 @@
                   <option value="date">Newest first</option>
                   <option value="cited">Most cited</option>
                   <option value="links">Most linked</option>
+                  <option value="research">Most relevant to my research</option>
                 </select>
               </label>
             </div>
@@ -149,6 +160,14 @@
       <p>Each paper is scanned for observables (v<sub>2</sub>, R<sub>AA</sub>, Λ polarization, net-proton cumulants, …), collision systems (Au+Au, Pb+Pb, …) and beam energies (200 GeV, 5.02 TeV, …).
         Theory and experiment papers sharing these features are scored, with a strong bonus when one cites the other on INSPIRE and a smaller one for overlapping reference lists.
         The best matches appear in each card's <em>Linked papers</em> drawer together with the reasons for the match. Links are automatic: treat them as suggestions.</p>
+      <h2>Relevance to my research</h2>
+      <p>Each card has a percentage bar showing how closely the paper relates to my own work: relativistic hydrodynamics and
+        magnetohydrodynamics (MHD), and in particular the causality and stability of relativistic hydro and MHD theories.
+        The title and abstract are scanned for weighted topics: MHD, dissipative hydro theory (Israel–Stewart, BDNK, DNMR),
+        causality, stability, magnetic fields, chiral and spin hydro, transport coefficients and more. Title matches count double, and the total is mapped to 0–100 %.
+        Papers that never mention fluids or MHD are capped at a low value. Hover over a bar to see which topics matched.
+        Besides the heavy-ion searches, the hub also collects causality, stability and MHD theory papers from <code>gr-qc</code>, <code>hep-th</code>,
+        <code>astro-ph.HE</code>, <code>physics.flu-dyn</code>, <code>physics.plasm-ph</code> and <code>math-ph</code>.</p>
       <h2>Data</h2>
       <p>The raw data is public: one file per year in <code>data/index/&lt;year&gt;.json</code> (summaries) and <code>data/store/&lt;year&gt;.json</code> (full records with abstracts and BibTeX), plus <a href="data/meta.json">meta.json</a> and <a href="data/starter_guide.json">starter_guide.json</a>.</p>
       <p id="about-stats" class="muted"></p>

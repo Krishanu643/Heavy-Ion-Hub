@@ -5,6 +5,7 @@ All patterns live in config.py; this module only applies them.
 
 from __future__ import annotations
 
+import math
 import re
 from functools import lru_cache
 
@@ -46,7 +47,39 @@ def relevance_score(rec: dict) -> float:
 
 
 def is_relevant(rec: dict) -> bool:
-    return rec.get("milestone") or relevance_score(rec) >= config.RELEVANCE_THRESHOLD
+    """Milestone, heavy-ion relevant, or close enough to MY research.
+
+    Papers found only by config.RESEARCH_QUERIES (flag ``via_research``) must pass the
+    research threshold: they come from outside the heavy-ion categories."""
+    if rec.get("milestone"):
+        return True
+    research_ok = research_relevance(rec)[0] >= config.RESEARCH["keep_threshold"]
+    if rec.get("via_research"):
+        return research_ok
+    return research_ok or relevance_score(rec) >= config.RELEVANCE_THRESHOLD
+
+
+# --------------------------------------------------------------------------- my research
+def research_relevance(rec: dict) -> tuple[int, list[str]]:
+    """(percent 0-100, matched topic keys strongest first) w.r.t. config.RESEARCH_TOPICS."""
+    R = config.RESEARCH
+    title, abstract = plain(rec.get("title", "")), plain(rec.get("abstract", ""))
+    raw, core, hits = 0.0, False, []
+    for key, t in config.RESEARCH_TOPICS.items():
+        r = rx(t["pattern"])
+        mult = 2 if r.search(title) else 1 if r.search(abstract) else 0
+        if mult:
+            raw += t["weight"] * mult
+            if t["weight"] > 0:  # negative topics only lower the score; they are not listed
+                core = core or t.get("core", False)
+                hits.append((t["weight"] * mult, key))
+    authors = " ".join(rec.get("authors") or []).lower()
+    if any(a.lower() in authors for a in config.RESEARCH_AUTHORS):
+        raw += R["author_weight"]
+    pct = round(100 * (1 - math.exp(-max(raw, 0.0) / R["scale"])))
+    if not core:
+        pct = min(pct, R["cap_without_core"])
+    return pct, [k for _, k in sorted(hits, key=lambda x: -x[0])]
 
 
 # --------------------------------------------------------------------------- experiments / facilities
@@ -180,4 +213,5 @@ def tag(rec: dict) -> dict:
     rec["observables"] = detect_observables(rec)
     rec["systems"] = detect_systems(rec)
     rec["energies"] = detect_energies(rec)
+    rec["research"], rec["research_topics"] = research_relevance(rec)
     return rec

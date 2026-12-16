@@ -13,6 +13,8 @@ Common edits
 * Add an observable for linking .. OBSERVABLES
 * Add a landmark paper ........... MILESTONE_ARXIV_IDS
 * Tune how strict linking is ..... LINKING
+* Tune "relevance to my research"  RESEARCH / RESEARCH_TOPICS / RESEARCH_AUTHORS
+* Fetch more research-topic papers RESEARCH_QUERIES (causality, stability, MHD, ...)
 
 All regular expressions are case-insensitive unless stated otherwise.
 """
@@ -174,7 +176,97 @@ SUBFIELDS = {
                     "pattern": r"initial state|initial condition|Glauber|color glass|glasma|nuclear structure|nuclear deformation|saturation|\bTRENTo\b|nPDF"},
     "hadronization": {"label": "Hadronization & Femtoscopy",
                     "pattern": r"hadroni[sz]ation|coalescence|recombination|femtoscop|\bHBT\b|light nuclei|hypernucle|strangeness|statistical (hadronization|model)|freeze-?out|resonance"},
+    "mhd":         {"label": "Magnetohydrodynamics (MHD)",
+                    "pattern": r"magneto-?hydrodynami|\bMHD\b|magneti[sz]ed (fluid|plasma|medium|QGP|quark)|resistive (hydro|fluid|relativistic)|chiral (magneto)?hydrodynami"},
+    "causality":   {"label": "Causality & Stability",
+                    "pattern": r"(hydrodynami|fluid|\bMHD\b|magnetohydro|dissipative|viscous).{0,200}(causal|acausal|superluminal|hyperbolic|well-posed|(linear|linearized|nonlinear|thermodynamic|Lyapunov) stabilit|stability (analysis|criteria|conditions?)|(stable|unstable) (modes|theory|theories|equilibri))"
+                               r"|(causal|acausal|superluminal|hyperbolic|well-posed|stability|stable|instabilit).{0,200}(hydrodynami|relativistic fluid|\bMHD\b|magnetohydro|dissipative fluid|viscous fluid)"},
 }
+
+# --------------------------------------------------------------------------- #
+# MY RESEARCH: "relevance to my research" percentage bar on every paper card.
+#
+# Each topic below adds  weight x (2 if its regex matches the TITLE, else 1 if it
+# matches the ABSTRACT)  to a raw score, which is mapped to a percentage:
+#
+#       percent = 100 * (1 - exp(-raw / RESEARCH["scale"]))
+#
+# so a larger "scale" makes the bar harder to fill. Topics marked core=True are
+# the heart of the research; a paper that matches NONE of them is capped at
+# RESEARCH["cap_without_core"] percent (e.g. a CME paper that never talks about
+# fluids). A NEGATIVE weight marks context you do NOT work on (it lowers the
+# score; e.g. "astro" below pushes accretion-disc / stellar papers down).
+# Author names in RESEARCH_AUTHORS give a bonus (collaborators, groups you follow). After editing run:  python scripts/fetch_papers.py --relink-only
+# --------------------------------------------------------------------------- #
+RESEARCH = {
+    "label": "Hydro / MHD relevance",   # shown next to the bar and in the sort menu
+    "scale": 14.0,
+    "cap_without_core": 35,
+    "keep_threshold": 50,  # papers found ONLY by RESEARCH_QUERIES below are kept if percent >= this
+    "author_weight": 4.0,
+}
+RESEARCH_TOPICS = {
+    # key: {label, weight, core, pattern}
+    "mhd":         {"label": "Magnetohydrodynamics", "weight": 6, "core": True,
+                    "pattern": r"magneto-?hydrodynami|\bMHD\b|magneti[sz]ed (fluid|plasma|medium|QGP|quark|hydro)|resistive (hydro|fluid|relativistic|MHD)|ideal MHD|force-free"},
+    "rel_hydro":   {"label": "Relativistic hydrodynamics", "weight": 4, "core": True,
+                    "pattern": r"relativistic (viscous |dissipative |ideal |magneto-?)?(hydrodynami|fluid)|(viscous|dissipative|ideal|second-order|first-order) (relativistic )?(hydrodynami|fluid)|hydrodynamic (model|simulation|evolution|description|theory|equations|expansion)|fluid dynamic"},
+    "hydro":       {"label": "Hydrodynamics (general)", "weight": 2, "core": True,
+                    "pattern": r"hydrodynami|hydro\b|\bfluids?\b"},
+    "dissipative": {"label": "Dissipative hydro theory (IS / BDNK / DNMR)", "weight": 5, "core": True,
+                    "pattern": r"Israel-?Stewart|M(u|ü)ller-?Israel-?Stewart|\bMIS\b|\bBDNK\b|Bemfica|Disconzi|Kovtun|\bDNMR\b|first-order (relativistic |viscous |dissipative )*(hydrodynami|fluid|theor)|second-order (relativistic |viscous |dissipative )*(hydrodynami|fluid|theor)|hydrodynamic frames?|(Landau|Eckart|general|thermodynamic) frame|gradient expansion|relaxation[- ]type|hydrodynamic attractor|anisotropic hydrodynamics|hydrodynami[sz]ation"},
+    "causality":   {"label": "Causality", "weight": 6, "core": False,
+                    "pattern": r"causality|acausal|superluminal|causal (and|&) stable|stable (and|&) causal|causal (relativistic |viscous |dissipative |first-order |second-order |spin |chiral |magneto)*(hydro|fluid|theor|formulation|MHD|magnetohydro|dissipat|viscous)|characteristic (speeds?|velocit)|(strong(ly)?|symmetric) hyperbolic|hyperbolicity|well-posed(ness)?|signal propagation|faster than light"},
+    "stability":   {"label": "Stability", "weight": 5, "core": False,
+                    "pattern": r"(linear|linearized|nonlinear|thermodynamic|Lyapunov|mode|global) stabilit|stability (of|in) (the )?(global |thermal |hydrostatic )?(equilibri|hydrodynami|relativistic|fluid|first-order|second-order|MHD|magnetohydro|BDNK|Israel|dissipative|viscous|spin hydro|chiral hydro)|(stable|unstable) (theor|equilibri|hydrodynami|relativistic (hydro|fluid))|(generic|spurious|unphysical|acausal) instabilit|instabilit(y|ies) of (the )?(equilibrium|hydro|first-order|second-order|relativistic (viscous |dissipative )?(fluid|hydro)|Eckart|Landau)|(Hiscock|Lindblom)|(gapped|non-hydrodynamic) modes|hydrodynamic modes|entropy production|second law"},
+    "em_fields":   {"label": "Magnetic / EM fields", "weight": 3, "core": False,
+                    "pattern": r"magnetic fields?|electromagnetic fields?|Maxwell|Lorentz force|magneti[sz]ation|electric conductivit|Hall (effect|conductivit)|Faraday"},
+    "chiral":      {"label": "Chiral / anomalous MHD", "weight": 3, "core": False,
+                    "pattern": r"chiral (magneto)?hydrodynami|anomalous (hydro|transport|MHD)|chiral (magnetic|vortical) (effect|wave)|chiral plasma|magnetic helicity"},
+    "spin_hydro":  {"label": "Spin hydrodynamics / vorticity", "weight": 2.5, "core": False,
+                    "pattern": r"spin hydrodynami|spin (polari[sz]ation|alignment)|vorticity|spin tensor|pseudo-?gauge"},
+    "transport":   {"label": "Transport coefficients", "weight": 2, "core": False,
+                    "pattern": r"shear viscosit|bulk viscosit|\\eta ?/ ?s|eta/s|transport coefficient|relaxation time|Kubo|heat (flow|conductivit)|diffusion (coefficient|current)"},
+    "kinetic":     {"label": "Kinetic theory / Boltzmann", "weight": 1.5, "core": False,
+                    "pattern": r"kinetic theory|Boltzmann|Chapman-?Enskog|method of moments|relaxation[- ]time approximation|\bRTA\b|Vlasov"},
+    "numerics":    {"label": "Numerical hydro / MHD codes", "weight": 1.5, "core": False,
+                    "pattern": r"numerical (scheme|simulation|code|method|solution)|(3\+1|2\+1)D|ECHO-QGP|\bMUSIC\b|vHLLE|CLVisc|BEShydro|\bSONIC\b|Riemann solver|finite[- ]volume"},
+    "flow":        {"label": "Collective flow", "weight": 1, "core": False,
+                    "pattern": r"elliptic flow|directed flow|anisotropic flow|collective flow|flow harmonics?|\bv_?\{?[123]\}?\b"},
+    "holography":  {"label": "Holography / fluid-gravity", "weight": 1, "core": False,
+                    "pattern": r"fluid/gravity|fluid-gravity|holograph|AdS/CFT|quasinormal"},
+    # Negative weight: astrophysics / cosmology context lowers the score (set to 0 to switch off).
+    "astro":       {"label": "Astrophysics / cosmology context", "weight": -4, "core": False,
+                    "pattern": r"accretion|black[- ]holes?|neutron[- ]stars?|magnetars?|pulsars?|supernova|gamma-ray bursts?|\bGRBs?\b|\bAGNs?\b|galax|solar|stellar|\bstars?\b|cosmolog|dark matter|gravitational (wave|collapse)|white dwarf|interstellar|protoplanet|\bjets? (from|of|in) (black|AGN|blazar)|blazar|corona|cosmic rays?"},
+}
+# Authors whose papers you always want boosted (substring match, case-insensitive), e.g. "Denicol".
+RESEARCH_AUTHORS: list[str] = []
+
+# Extra arXiv harvests for the research topics. These reach outside the heavy-ion
+# categories (gr-qc, hep-th, astro-ph.HE, ...) to catch causality / stability /
+# MHD theory papers that never mention heavy ions. Each query is
+#     (cat:A OR cat:B ...) AND (any of group 1) AND (any of group 2) ...
+# Papers found here are kept if they pass the normal heavy-ion relevance filter
+# OR their research percent >= RESEARCH["keep_threshold"].
+RESEARCH_QUERIES = [
+    {"name": "Causality & stability of relativistic fluids / MHD",
+     "categories": ["nucl-th", "hep-th", "hep-ph", "gr-qc", "astro-ph.HE", "physics.flu-dyn",
+                    "physics.plasm-ph", "math-ph", "math.AP"],
+     "all_of": [["relativistic"],
+                ["hydrodynamics", "hydrodynamic", "fluid", "fluids", "magnetohydrodynamics", "MHD", "viscous", "dissipative"],
+                ["causality", "causal", "acausal", "stability", "stable", "instability", "instabilities",
+                 "hyperbolic", "hyperbolicity", "well-posed", "well-posedness", "superluminal"]]},
+    {"name": "Relativistic MHD (QCD / nuclear / theory)",
+     "categories": ["nucl-th", "hep-ph", "hep-th", "gr-qc"],
+     "all_of": [["magnetohydrodynamics", "magnetohydrodynamic", "magneto-hydrodynamics", "MHD",
+                 "resistive", "magnetized fluid", "magnetized plasma", "magnetized medium"]]},
+    {"name": "Dissipative relativistic hydro theory",
+     "categories": ["nucl-th", "hep-th", "gr-qc", "hep-ph"],
+     "all_of": [["relativistic hydrodynamics", "relativistic viscous", "relativistic dissipative",
+                 "relativistic fluid dynamics", "Israel-Stewart", "BDNK", "first-order hydrodynamics",
+                 "second-order hydrodynamics", "hydrodynamic frame", "hydrodynamic attractor",
+                 "spin hydrodynamics", "chiral hydrodynamics"]]},
+]
 
 # --------------------------------------------------------------------------- #
 # Classification: Theory / Experiment / Phenomenology / Review

@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-15T21:59:08Z",
+ "generated_at": "2026-12-16T05:47:59Z",
  "last_daily_update": "2026-12-15T21:59:08Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-14",
+ "latest_submission": "2026-12-15",
  "oldest_submission": "2000-01-01",
- "total_papers": 16022,
+ "total_papers": 17114,
  "counts_by_type": {
-  "theory": 10802,
+  "theory": 11877,
   "experiment": 4432,
-  "review": 495,
+  "review": 512,
   "phenomenology": 293
  },
- "with_doi": 13670,
- "with_links": 13485,
+ "with_doi": 14592,
+ "with_links": 13664,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5370
+   "count": 5371
   },
   {
    "key": "LHC",
    "label": "LHC",
-   "count": 5109
+   "count": 5114
   },
   {
    "key": "FAIR/GSI",
@@ -64,7 +64,7 @@
   {
    "key": "ALICE",
    "label": "ALICE",
-   "count": 1883
+   "count": 1884
   },
   {
    "key": "CMS",
@@ -74,12 +74,12 @@
   {
    "key": "ATLAS",
    "label": "ATLAS",
-   "count": 367
+   "count": 368
   },
   {
    "key": "LHCb",
    "label": "LHCb",
-   "count": 111
+   "count": 112
   },
   {
    "key": "HADES",
@@ -101,52 +101,62 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5012
+   "count": 5947
   },
   {
    "key": "jets",
    "label": "Jets & Energy Loss",
-   "count": 3613
+   "count": 3730
   },
   {
    "key": "heavy_flavor",
    "label": "Heavy Flavor & Quarkonia",
-   "count": 2285
+   "count": 2292
   },
   {
    "key": "spin",
    "label": "Spin & Vorticity",
-   "count": 1192
+   "count": 1316
   },
   {
    "key": "em_fields",
    "label": "EM Fields & Chiral Effects",
-   "count": 1511
+   "count": 1911
   },
   {
    "key": "small",
    "label": "Small Systems",
-   "count": 1454
+   "count": 1471
   },
   {
    "key": "phase_diagram",
    "label": "QCD Phase Diagram & Fluctuations",
-   "count": 2461
+   "count": 2547
   },
   {
    "key": "em_probes",
    "label": "Photons & Dileptons",
-   "count": 841
+   "count": 845
   },
   {
    "key": "initial_state",
    "label": "Initial State & Glauber",
-   "count": 2434
+   "count": 2491
   },
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3557
+   "count": 3577
+  },
+  {
+   "key": "mhd",
+   "label": "Magnetohydrodynamics (MHD)",
+   "count": 687
+  },
+  {
+   "key": "causality",
+   "label": "Causality & Stability",
+   "count": 487
   }
  ],
  "observables": {
@@ -181,100 +191,124 @@
   "eos": "Equation of state",
   "freezeout": "Freeze-out / hadrochemistry"
  },
+ "research": {
+  "label": "Hydro / MHD relevance",
+  "topics": {
+   "mhd": "Magnetohydrodynamics",
+   "rel_hydro": "Relativistic hydrodynamics",
+   "hydro": "Hydrodynamics (general)",
+   "dissipative": "Dissipative hydro theory (IS / BDNK / DNMR)",
+   "causality": "Causality",
+   "stability": "Stability",
+   "em_fields": "Magnetic / EM fields",
+   "chiral": "Chiral / anomalous MHD",
+   "spin_hydro": "Spin hydrodynamics / vorticity",
+   "transport": "Transport coefficients",
+   "kinetic": "Kinetic theory / Boltzmann",
+   "numerics": "Numerical hydro / MHD codes",
+   "flow": "Collective flow",
+   "holography": "Holography / fluid-gravity",
+   "astro": "Astrophysics / cosmology context"
+  },
+  "histogram": [
+   12450,
+   2488,
+   1577,
+   599
+  ]
+ },
  "last_run": {
-  "mode": "daily",
-  "at": "2026-12-15T21:59:08Z",
-  "added": 7,
-  "updated": 1,
-  "rejected": 6,
-  "pruned": 0,
-  "requests_network": 3,
-  "requests_cached": 0
+  "mode": "relink",
+  "at": "2026-12-16T05:47:59Z",
+  "added": 0,
+  "updated": 0,
+  "rejected": 0,
+  "pruned": 0
  },
  "shards": [
   {
    "year": "2026",
-   "count": 946
+   "count": 1041
   },
   {
    "year": "2025",
-   "count": 908
+   "count": 1002
   },
   {
    "year": "2024",
-   "count": 790
+   "count": 873
   },
   {
    "year": "2023",
-   "count": 757
+   "count": 839
   },
   {
    "year": "2022",
-   "count": 758
+   "count": 832
   },
   {
    "year": "2021",
-   "count": 707
+   "count": 771
   },
   {
    "year": "2020",
-   "count": 820
+   "count": 896
   },
   {
    "year": "2019",
-   "count": 704
+   "count": 758
   },
   {
    "year": "2018",
-   "count": 782
+   "count": 836
   },
   {
    "year": "2017",
-   "count": 733
+   "count": 786
   },
   {
    "year": "2016",
-   "count": 730
+   "count": 773
   },
   {
    "year": "2015",
-   "count": 732
+   "count": 773
   },
   {
    "year": "2014",
-   "count": 735
+   "count": 771
   },
   {
    "year": "2013",
-   "count": 691
+   "count": 732
   },
   {
    "year": "2012",
-   "count": 830
+   "count": 867
   },
   {
    "year": "2011",
-   "count": 827
+   "count": 868
   },
   {
    "year": "2010",
-   "count": 659
+   "count": 695
   },
   {
    "year": "2009",
-   "count": 764
+   "count": 790
   },
   {
    "year": "2008",
-   "count": 681
+   "count": 713
   },
   {
    "year": "2007",
-   "count": 697
+   "count": 714
   },
   {
    "year": "2006",
-   "count": 602
+   "count": 615
   },
   {
    "year": "2005",

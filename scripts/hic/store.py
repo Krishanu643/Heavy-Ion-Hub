@@ -31,7 +31,7 @@ INDEX_FIELDS = [
     "id", "arxiv_id", "inspire_id", "title", "authors", "author_count", "collaborations",
     "submitted", "primary_category", "doi", "journal_ref", "citation_count", "type",
     "experiments", "mentioned_experiments", "facilities", "subfields", "systems", "energies",
-    "milestone", "first_seen",
+    "milestone", "first_seen", "research", "research_topics",
 ]
 INDEX_MAX_AUTHORS = 4
 
@@ -145,6 +145,11 @@ def build_meta(papers: dict[str, dict], previous: dict, mode: str, stats: dict) 
         "subfields": [{"key": k, "label": v["label"], "count": sub_c.get(k, 0)}
                       for k, v in config.SUBFIELDS.items()],
         "observables": {k: v[0] for k, v in config.OBSERVABLES.items()},
+        # "Relevance to my research" bar (config.RESEARCH / RESEARCH_TOPICS)
+        "research": {"label": config.RESEARCH["label"],
+                     "topics": {k: v["label"] for k, v in config.RESEARCH_TOPICS.items()},
+                     "histogram": [sum(1 for p in vals if lo <= (p.get("research") or 0) < lo + 25 or (lo == 75 and p.get("research") == 100))
+                                   for lo in (0, 25, 50, 75)]},
         "last_run": {"mode": mode, "at": now, **stats},
     }
     if mode == "daily":

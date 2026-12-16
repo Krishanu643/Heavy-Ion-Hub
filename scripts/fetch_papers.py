@@ -7,6 +7,8 @@ Usage
   python scripts/fetch_papers.py                 # --daily (default): newest preprints, merge into data/
   python scripts/fetch_papers.py --backfill      # milestones + ALL matching arXiv papers of the last
                                                  # 20 years + top-cited per year from INSPIRE
+  python scripts/fetch_papers.py --research     # only the RESEARCH_QUERIES (causality / stability /
+                                                 # MHD theory) over the backfill years; much faster
   python scripts/fetch_papers.py --test          # small, cached run (good for development)
   python scripts/fetch_papers.py --relink-only   # NO network: re-tag + re-link existing data
                                                  # (run this after editing scripts/hic/config.py)
@@ -30,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from hic import config  # noqa: E402
-from hic.arxiv_api import ArxivSource  # noqa: E402
+from hic.arxiv_api import ArxivSource, build_research_query  # noqa: E402
 from hic.bibtex import make_bibtex  # noqa: E402
 from hic.inspire_api import InspireSource  # noqa: E402
 from hic.linking import link_all  # noqa: E402
@@ -51,11 +53,19 @@ class Collector:
     def __init__(self):
         self.records: dict[str, dict] = {}
         self.refs: dict[str, list[str]] = {}
+        self.research_only: set[str] = set()   # found only by config.RESEARCH_QUERIES
+        self.main_ids: set[str] = set()        # found by a heavy-ion query
 
-    def add(self, rec: dict, refs: list[str] | None = None, milestone: bool = False):
+    def add(self, rec: dict, refs: list[str] | None = None, milestone: bool = False, research: bool | None = False):
         if milestone:
             rec["milestone"] = True
         pid = rec["id"]
+        if research is True:
+            if pid not in self.main_ids:
+                self.research_only.add(pid)
+        elif research is False:   # None = enrichment only: leave the flags alone
+            self.main_ids.add(pid)
+            self.research_only.discard(pid)
         if pid in self.records:
             old = self.records[pid]
             if "arxiv" in old.get("sources", []) and "inspire" in rec.get("sources", []):
@@ -72,6 +82,21 @@ def fetch_arxiv_recent(arxiv: ArxivSource, col: Collector, days: int, page: int,
     since = datetime.now(timezone.utc) - timedelta(days=days)
     for rec in arxiv.search_recent(since, page, max_results):
         col.add(rec)
+    for spec in config.RESEARCH_QUERIES:
+        for rec in arxiv.search_recent(since, page, max_results, search_query=build_research_query(spec)):
+            col.add(rec, research=True)
+
+
+def harvest_research_years(arxiv: ArxivSource, col: Collector, years: list[int], page: int):
+    """All papers matching config.RESEARCH_QUERIES (kept later if relevant enough)."""
+    for spec in config.RESEARCH_QUERIES:
+        q = build_research_query(spec)
+        n = 0
+        for y in years:
+            for rec in arxiv.harvest_period(f"{y}0101", f"{y}1231", page, search_query=q):
+                col.add(rec, research=True)
+                n += 1
+        log.info("Research query '%s': %d candidates", spec["name"], n)
 
 
 def harvest_arxiv_years(arxiv: ArxivSource, col: Collector, years: list[int], page: int):
@@ -124,7 +149,7 @@ def enrich_with_inspire(inspire: InspireSource, col: Collector, store: dict, ref
             col.records[rec["id"]]["sources"] = list(store[rec["id"]].get("sources", []))
             if "arxiv" in col.records[rec["id"]]["sources"]:
                 rec = {k: v for k, v in rec.items() if k not in ARXIV_AUTHORITATIVE}
-        col.add(rec, refs)
+        col.add(rec, refs, research=None)
         found.add(rec["id"])
     for pid in need:
         if pid in col.records:
@@ -139,6 +164,8 @@ def process(store: dict, refs: dict, col: Collector | None, prune: bool) -> dict
                 store[pid] = merge(store[pid], rec)
                 updated += 1
             else:
+                if pid in col.research_only:
+                    rec["via_research"] = True
                 if not rec.get("title") or not is_relevant(rec):
                     rejected += 1
                     continue
@@ -177,6 +204,7 @@ def main(argv=None) -> int:
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--daily", action="store_true", help="fetch newest submissions (default)")
     mode.add_argument("--backfill", action="store_true", help="fetch historical + recent papers")
+    mode.add_argument("--research", action="store_true", help="harvest only config.RESEARCH_QUERIES over the backfill years")
     mode.add_argument("--relink-only", action="store_true", help="no network: re-tag and re-link stored data")
     ap.add_argument("--test", action="store_true", help="small batch sizes, cache on")
     ap.add_argument("--no-cache", action="store_true", help="disable the local API response cache")
@@ -209,7 +237,7 @@ def main(argv=None) -> int:
     client = PoliteClient(use_cache=not args.no_cache)
     arxiv, inspire = ArxivSource(client), InspireSource(client)
     col = Collector()
-    run_mode = "backfill" if args.backfill else "daily"
+    run_mode = "backfill" if args.backfill else "research" if args.research else "daily"
 
     try:
         if args.backfill:
@@ -217,6 +245,10 @@ def main(argv=None) -> int:
             fetch_milestones(arxiv, col)
             harvest_arxiv_years(arxiv, col, B["years"], B["arxiv_page_size"])
             fetch_inspire_years(inspire, col, B["years"], B["per_year"], B["inspire_page_size"])
+            harvest_research_years(arxiv, col, B["years"], B["arxiv_page_size"])
+        elif args.research:
+            log.info("Research harvest years %d-%d", min(B["years"]), max(B["years"]))
+            harvest_research_years(arxiv, col, B["years"], B["arxiv_page_size"])
         else:
             fetch_arxiv_recent(arxiv, col, D["lookback_days"], D["arxiv_page_size"], D["arxiv_max_results"])
             fetch_inspire_recent(inspire, col, D["lookback_days"])

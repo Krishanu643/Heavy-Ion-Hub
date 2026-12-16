@@ -57,6 +57,7 @@ The site must be served over HTTP. Opening `index.html` directly (`file://`) blo
 | `fetch_papers.py` / `--daily` | arXiv submissions from the last 5 days, plus INSPIRE recent records. Merges into `data/` (never deletes). Also re-checks up to 150 unpublished papers for new DOIs/journal refs. |
 | `--backfill` | Milestone papers, **every** matching arXiv paper of the last 20 years, and the 100 most-cited heavy-ion papers per year from INSPIRE, all enriched with DOI/journal/citations. ~17k papers; takes about an hour. |
 | `--backfill --years 2000-2005` | Backfill only those years (e.g. to extend the archive further back). |
+| `--research` | Harvests only `RESEARCH_QUERIES` (causality / stability / MHD theory, also from `gr-qc`, `hep-th`, `astro-ph.HE`, …) over the backfill years. Takes about 10 minutes. The daily run and `--backfill` include these queries automatically. |
 | `--relink-only` | **No network.** Re-tags, re-classifies and re-links stored papers. Run this after editing `config.py`. |
 | `--prune` | Also delete stored papers that no longer pass the relevance filter. |
 | `--test` | Smaller batch sizes (combine with `--daily` or `--backfill`). |
@@ -95,6 +96,8 @@ Manual modes in *Run workflow*: `daily`, `backfill`, `relink` (after config edit
 | Add or rename a subfield tag | `SUBFIELDS` | `--relink-only` |
 | Teach the linker a new observable | `OBSERVABLES` (label + regex) | `--relink-only` |
 | Make links stricter or looser | `LINKING` (`min_score`, weights, `max_links`) | `--relink-only` |
+| Change the "relevance to my research" bar | `RESEARCH_TOPICS` (topic regexes + weights, `core` flag), `RESEARCH` (`scale`, `cap_without_core`, label), `RESEARCH_AUTHORS` in `config.py`; bar colours/levels in `CONFIG.research` (`js/app.js`) and `--rel-*` in `css/style.css` | `--relink-only` |
+| Collect more papers on my research topics | `RESEARCH_QUERIES` (categories + phrase groups) and `RESEARCH["keep_threshold"]` | `fetch_papers.py --research` |
 | Change Theory/Experiment rules | `EXPERIMENTAL_CATEGORIES`, `REVIEW_PATTERN`, … in `config.py`; logic in `tagging.classify` | `--relink-only` |
 | Add a landmark paper | `MILESTONE_ARXIV_IDS` | `--backfill --years <its year>` |
 | Cover more years | `BACKFILL["years"]` in `config.py` (default: last 20 years) | `--backfill --years 2000-2005` |
@@ -129,6 +132,17 @@ score = 3·#observables + 2·#systems + 2·#energies (with a shared system)
 The top 6 counterparts with score ≥ 6 are stored in `related_papers`, with human-readable
 `reasons` that the website shows in the "Linked papers" drawer.
 
+**Relevance to my research** (`tagging.research_relevance`): each topic in `RESEARCH_TOPICS`
+adds `weight × 2` if it matches the title, or `weight × 1` if it matches the abstract. Then
+
+```
+percent = 100 · (1 − exp(−raw / RESEARCH["scale"]))      # capped at 35 % if no "core" topic (hydro/MHD) matched
+```
+
+The website shows this as a bar on every card, with filters for ≥ 25/50/75 % and a
+"Most relevant" sort. Hovering over a bar lists the matched topics. Papers from `RESEARCH_QUERIES`
+that are not about heavy ions are kept only if they score at least `RESEARCH["keep_threshold"]`.
+
 ---
 
 ## How the data is stored and loaded
@@ -156,6 +170,7 @@ Every shard has one paper per line, so the daily git commits stay small.
   "experiments": ["STAR"], "facilities": ["RHIC"], "subfields": ["hydro", "spin"],
   "observables": ["lambda_pol", "spin_align"], "systems": [], "energies": [],
   "related_papers": [{ "id": "...", "score": 15.4, "reasons": ["..."] }],
+  "research": 72, "research_topics": ["mhd", "causality", "rel_hydro"],   // relevance-to-my-research bar
   "milestone": true, "first_seen": "2026-12-11", "doi_checked": "2026-12-11"
 }
 ```

@@ -8,7 +8,8 @@
 #   Settings → Actions → General → Workflow permissions: "Read and write"
 #
 # Manual runs: Actions tab → "Daily update & deploy" → Run workflow
-# (choose mode "backfill" to rebuild the historical archive, or "relink"
+# (choose mode "backfill" to rebuild the historical archive, "research" to
+#  re-harvest only the RESEARCH_QUERIES (causality / stability / MHD), or "relink"
 #  to re-tag/re-link existing data after editing scripts/hic/config.py).
 name: Daily update & deploy
 
@@ -20,7 +21,7 @@ on:
       mode:
         description: "Fetch mode"
         type: choice
-        options: [daily, backfill, relink, deploy-only]
+        options: [daily, backfill, research, relink, deploy-only]
         default: daily
   push:
     branches: [main]
@@ -57,6 +58,7 @@ jobs:
           MODE="${{ inputs.mode || 'daily' }}"
           case "$MODE" in
             backfill) python scripts/fetch_papers.py --backfill --no-cache ;;
+            research) python scripts/fetch_papers.py --research --no-cache ;;
             relink)   python scripts/fetch_papers.py --relink-only ;;
             *)        python scripts/fetch_papers.py --daily --no-cache ;;
           esac

@@ -65,6 +65,8 @@ def check_papers():
             warnings.append(f"{p['id']}: odd submitted date '{p.get('submitted')}'")
         if p.get("doi") and not p["urls"].get("doi", "").startswith("https://doi.org/10."):
             errors.append(f"{p['id']}: DOI link malformed")
+        if not isinstance(p.get("research", 0), int) or not 0 <= p.get("research", 0) <= 100:
+            errors.append(f"{p['id']}: research relevance {p.get('research')!r} not an integer 0-100")
         if p.get("arxiv_id") and not p["urls"].get("pdf"):
             errors.append(f"{p['id']}: missing PDF url")
         for r in p.get("related_papers", []):
@@ -73,6 +75,8 @@ def check_papers():
             elif r["id"] == p["id"]:
                 errors.append(f"{p['id']}: links to itself")
     n_link = sum(1 for p in papers if p.get("related_papers"))
+    n_res = sum(1 for p in papers if (p.get("research") or 0) >= 50)
+    print(f"research relevance: {n_res} papers >= 50%")
     size = lambda d: sum(f.stat().st_size for f in d.glob("*.json")) / 1e6
     print(f"archive: {len(papers)} papers in {len(store)} year shards, "
           f"{sum(1 for p in papers if p.get('doi'))} with DOI, {n_link} with theory/experiment links")
