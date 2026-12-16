@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-16T05:47:59Z",
- "last_daily_update": "2026-12-15T21:59:08Z",
+ "generated_at": "2026-12-16T13:42:00Z",
+ "last_daily_update": "2026-12-16T13:42:00Z",
  "last_backfill": "2026-12-11T10:19:11Z",
  "latest_submission": "2026-12-15",
  "oldest_submission": "2000-01-01",
- "total_papers": 17114,
+ "total_papers": 17118,
  "counts_by_type": {
-  "theory": 11877,
-  "experiment": 4432,
+  "theory": 11879,
+  "experiment": 4434,
   "review": 512,
   "phenomenology": 293
  },
  "with_doi": 14592,
- "with_links": 13664,
+ "with_links": 13668,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5371
+   "count": 5372
   },
   {
    "key": "LHC",
    "label": "LHC",
-   "count": 5114
+   "count": 5116
   },
   {
    "key": "FAIR/GSI",
@@ -49,7 +49,7 @@
   {
    "key": "STAR",
    "label": "STAR",
-   "count": 1309
+   "count": 1310
   },
   {
    "key": "PHENIX",
@@ -64,7 +64,7 @@
   {
    "key": "ALICE",
    "label": "ALICE",
-   "count": 1884
+   "count": 1886
   },
   {
    "key": "CMS",
@@ -101,7 +101,7 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5947
+   "count": 5948
   },
   {
    "key": "jets",
@@ -146,7 +146,7 @@
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3577
+   "count": 3578
   },
   {
    "key": "mhd",
@@ -211,24 +211,26 @@
    "astro": "Astrophysics / cosmology context"
   },
   "histogram": [
-   12450,
+   12454,
    2488,
    1577,
    599
   ]
  },
  "last_run": {
-  "mode": "relink",
-  "at": "2026-12-16T05:47:59Z",
-  "added": 0,
-  "updated": 0,
-  "rejected": 0,
-  "pruned": 0
+  "mode": "daily",
+  "at": "2026-12-16T13:42:00Z",
+  "added": 4,
+  "updated": 11,
+  "rejected": 6,
+  "pruned": 0,
+  "requests_network": 6,
+  "requests_cached": 0
  },
  "shards": [
   {
    "year": "2026",
-   "count": 1041
+   "count": 1045
   },
   {
    "year": "2025",
