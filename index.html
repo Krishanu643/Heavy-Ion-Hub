@@ -6,7 +6,7 @@
   <title>Heavy-Ion Physics Hub</title>
   <meta name="description" content="Daily preprint aggregator and learning hub for relativistic heavy-ion physics: QGP, flow, jets, heavy flavour, spin, with Theory ↔ Experiment links.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='38' cy='50' r='26' fill='%23e8590c' opacity='.85'/><circle cx='62' cy='50' r='26' fill='%231c7ed6' opacity='.85'/></svg>">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=dev"> <!-- ?v= is replaced by the commit id on deploy (cache-busting) -->
   <!-- KaTeX renders LaTeX in titles/abstracts. Optional: the site works without it. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -184,6 +184,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=dev" defer></script>
 </body>
 </html>
