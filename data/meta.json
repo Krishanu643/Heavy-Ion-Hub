@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-19T08:21:38Z",
- "last_daily_update": "2026-12-19T08:21:38Z",
+ "generated_at": "2026-12-22T09:24:27Z",
+ "last_daily_update": "2026-12-22T09:24:27Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-17",
+ "latest_submission": "2026-12-21",
  "oldest_submission": "2000-01-01",
- "total_papers": 17131,
+ "total_papers": 17148,
  "counts_by_type": {
-  "theory": 11891,
-  "experiment": 4435,
+  "theory": 11907,
+  "experiment": 4436,
   "review": 512,
   "phenomenology": 293
  },
  "with_doi": 14592,
- "with_links": 13678,
+ "with_links": 13689,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5377
+   "count": 5380
   },
   {
    "key": "LHC",
    "label": "LHC",
-   "count": 5121
+   "count": 5127
   },
   {
    "key": "FAIR/GSI",
    "label": "FAIR / CBM / HADES",
-   "count": 535
+   "count": 536
   },
   {
    "key": "SPS",
@@ -37,7 +37,7 @@
   {
    "key": "NICA",
    "label": "NICA",
-   "count": 138
+   "count": 139
   },
   {
    "key": "EIC",
@@ -49,7 +49,7 @@
   {
    "key": "STAR",
    "label": "STAR",
-   "count": 1311
+   "count": 1312
   },
   {
    "key": "PHENIX",
@@ -64,7 +64,7 @@
   {
    "key": "ALICE",
    "label": "ALICE",
-   "count": 1888
+   "count": 1891
   },
   {
    "key": "CMS",
@@ -74,7 +74,7 @@
   {
    "key": "ATLAS",
    "label": "ATLAS",
-   "count": 369
+   "count": 370
   },
   {
    "key": "LHCb",
@@ -84,12 +84,12 @@
   {
    "key": "HADES",
    "label": "HADES",
-   "count": 192
+   "count": 193
   },
   {
    "key": "CBM",
    "label": "CBM",
-   "count": 98
+   "count": 99
   },
   {
    "key": "NA61/SHINE",
@@ -101,17 +101,17 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5950
+   "count": 5956
   },
   {
    "key": "jets",
    "label": "Jets & Energy Loss",
-   "count": 3731
+   "count": 3736
   },
   {
    "key": "heavy_flavor",
    "label": "Heavy Flavor & Quarkonia",
-   "count": 2294
+   "count": 2297
   },
   {
    "key": "spin",
@@ -121,17 +121,17 @@
   {
    "key": "em_fields",
    "label": "EM Fields & Chiral Effects",
-   "count": 1915
+   "count": 1917
   },
   {
    "key": "small",
    "label": "Small Systems",
-   "count": 1473
+   "count": 1474
   },
   {
    "key": "phase_diagram",
    "label": "QCD Phase Diagram & Fluctuations",
-   "count": 2550
+   "count": 2553
   },
   {
    "key": "em_probes",
@@ -141,17 +141,17 @@
   {
    "key": "initial_state",
    "label": "Initial State & Glauber",
-   "count": 2492
+   "count": 2496
   },
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3585
+   "count": 3588
   },
   {
    "key": "mhd",
    "label": "Magnetohydrodynamics (MHD)",
-   "count": 687
+   "count": 689
   },
   {
    "key": "causality",
@@ -211,18 +211,18 @@
    "astro": "Astrophysics / cosmology context"
   },
   "histogram": [
-   12466,
-   2489,
-   1577,
+   12476,
+   2490,
+   1583,
    599
   ]
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-19T08:21:38Z",
-  "added": 1,
-  "updated": 20,
-  "rejected": 7,
+  "at": "2026-12-22T09:24:27Z",
+  "added": 17,
+  "updated": 6,
+  "rejected": 6,
   "pruned": 0,
   "requests_network": 6,
   "requests_cached": 0
@@ -230,7 +230,7 @@
  "shards": [
   {
    "year": "2026",
-   "count": 1058
+   "count": 1075
   },
   {
    "year": "2025",
