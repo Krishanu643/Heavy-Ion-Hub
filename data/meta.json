@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-22T09:24:27Z",
- "last_daily_update": "2026-12-22T09:24:27Z",
+ "generated_at": "2026-12-23T09:00:24Z",
+ "last_daily_update": "2026-12-23T09:00:24Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-21",
+ "latest_submission": "2026-12-22",
  "oldest_submission": "2000-01-01",
- "total_papers": 17148,
+ "total_papers": 17151,
  "counts_by_type": {
-  "theory": 11907,
+  "theory": 11910,
   "experiment": 4436,
   "review": 512,
   "phenomenology": 293
  },
  "with_doi": 14592,
- "with_links": 13689,
+ "with_links": 13691,
  "facilities": [
   {
    "key": "RHIC",
@@ -101,7 +101,7 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5956
+   "count": 5958
   },
   {
    "key": "jets",
@@ -141,12 +141,12 @@
   {
    "key": "initial_state",
    "label": "Initial State & Glauber",
-   "count": 2496
+   "count": 2497
   },
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3588
+   "count": 3589
   },
   {
    "key": "mhd",
@@ -156,7 +156,7 @@
   {
    "key": "causality",
    "label": "Causality & Stability",
-   "count": 487
+   "count": 488
   }
  ],
  "observables": {
@@ -211,18 +211,18 @@
    "astro": "Astrophysics / cosmology context"
   },
   "histogram": [
-   12476,
-   2490,
+   12477,
+   2491,
    1583,
-   599
+   600
   ]
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-22T09:24:27Z",
-  "added": 17,
-  "updated": 6,
-  "rejected": 6,
+  "at": "2026-12-23T09:00:24Z",
+  "added": 3,
+  "updated": 16,
+  "rejected": 5,
   "pruned": 0,
   "requests_network": 6,
   "requests_cached": 0
@@ -230,7 +230,7 @@
  "shards": [
   {
    "year": "2026",
-   "count": 1075
+   "count": 1078
   },
   {
    "year": "2025",
