@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-29T09:53:54Z",
- "last_daily_update": "2026-12-29T09:53:54Z",
+ "generated_at": "2026-12-30T09:44:39Z",
+ "last_daily_update": "2026-12-30T09:44:39Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-28",
+ "latest_submission": "2026-12-29",
  "oldest_submission": "2000-01-01",
- "total_papers": 17170,
+ "total_papers": 17176,
  "counts_by_type": {
-  "theory": 11926,
-  "experiment": 4438,
+  "theory": 11930,
+  "experiment": 4439,
   "review": 512,
-  "phenomenology": 294
+  "phenomenology": 295
  },
  "with_doi": 14592,
- "with_links": 13706,
+ "with_links": 13711,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5385
+   "count": 5388
   },
   {
    "key": "LHC",
@@ -49,12 +49,12 @@
   {
    "key": "STAR",
    "label": "STAR",
-   "count": 1313
+   "count": 1314
   },
   {
    "key": "PHENIX",
    "label": "PHENIX",
-   "count": 778
+   "count": 780
   },
   {
    "key": "sPHENIX",
@@ -101,22 +101,22 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5966
+   "count": 5969
   },
   {
    "key": "jets",
    "label": "Jets & Energy Loss",
-   "count": 3740
+   "count": 3741
   },
   {
    "key": "heavy_flavor",
    "label": "Heavy Flavor & Quarkonia",
-   "count": 2300
+   "count": 2302
   },
   {
    "key": "spin",
    "label": "Spin & Vorticity",
-   "count": 1319
+   "count": 1320
   },
   {
    "key": "em_fields",
@@ -126,7 +126,7 @@
   {
    "key": "small",
    "label": "Small Systems",
-   "count": 1475
+   "count": 1476
   },
   {
    "key": "phase_diagram",
@@ -136,17 +136,17 @@
   {
    "key": "em_probes",
    "label": "Photons & Dileptons",
-   "count": 846
+   "count": 848
   },
   {
    "key": "initial_state",
    "label": "Initial State & Glauber",
-   "count": 2501
+   "count": 2503
   },
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3596
+   "count": 3597
   },
   {
    "key": "mhd",
@@ -211,18 +211,18 @@
    "astro": "Astrophysics / cosmology context"
   },
   "histogram": [
-   12491,
-   2493,
+   12495,
+   2495,
    1586,
    600
   ]
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-29T09:53:54Z",
-  "added": 10,
-  "updated": 151,
-  "rejected": 2,
+  "at": "2026-12-30T09:44:39Z",
+  "added": 6,
+  "updated": 160,
+  "rejected": 4,
   "pruned": 0,
   "requests_network": 9,
   "requests_cached": 0
@@ -230,7 +230,7 @@
  "shards": [
   {
    "year": "2026",
-   "count": 1097
+   "count": 1103
   },
   {
    "year": "2025",
