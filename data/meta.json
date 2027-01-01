@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-31T09:45:55Z",
- "last_daily_update": "2026-12-31T09:45:55Z",
+ "generated_at": "2027-01-01T10:03:11Z",
+ "last_daily_update": "2027-01-01T10:03:11Z",
  "last_backfill": "2026-12-11T10:19:11Z",
- "latest_submission": "2026-12-30",
+ "latest_submission": "2026-12-31",
  "oldest_submission": "2000-01-01",
- "total_papers": 17185,
+ "total_papers": 17192,
  "counts_by_type": {
-  "theory": 11937,
-  "experiment": 4441,
+  "theory": 11943,
+  "experiment": 4442,
   "review": 512,
   "phenomenology": 295
  },
- "with_doi": 14592,
- "with_links": 13718,
+ "with_doi": 14593,
+ "with_links": 13723,
  "facilities": [
   {
    "key": "RHIC",
    "label": "RHIC",
-   "count": 5389
+   "count": 5390
   },
   {
    "key": "LHC",
    "label": "LHC",
-   "count": 5135
+   "count": 5136
   },
   {
    "key": "FAIR/GSI",
@@ -101,12 +101,12 @@
   {
    "key": "hydro",
    "label": "Hydrodynamics & Flow",
-   "count": 5972
+   "count": 5975
   },
   {
    "key": "jets",
    "label": "Jets & Energy Loss",
-   "count": 3745
+   "count": 3747
   },
   {
    "key": "heavy_flavor",
@@ -116,7 +116,7 @@
   {
    "key": "spin",
    "label": "Spin & Vorticity",
-   "count": 1321
+   "count": 1323
   },
   {
    "key": "em_fields",
@@ -126,7 +126,7 @@
   {
    "key": "small",
    "label": "Small Systems",
-   "count": 1476
+   "count": 1477
   },
   {
    "key": "phase_diagram",
@@ -141,12 +141,12 @@
   {
    "key": "initial_state",
    "label": "Initial State & Glauber",
-   "count": 2506
+   "count": 2507
   },
   {
    "key": "hadronization",
    "label": "Hadronization & Femtoscopy",
-   "count": 3599
+   "count": 3601
   },
   {
    "key": "mhd",
@@ -211,18 +211,18 @@
    "astro": "Astrophysics / cosmology context"
   },
   "histogram": [
-   12502,
-   2496,
-   1586,
+   12506,
+   2498,
+   1587,
    601
   ]
  },
  "last_run": {
   "mode": "daily",
-  "at": "2026-12-31T09:45:55Z",
-  "added": 9,
-  "updated": 161,
-  "rejected": 8,
+  "at": "2027-01-01T10:03:11Z",
+  "added": 7,
+  "updated": 168,
+  "rejected": 9,
   "pruned": 0,
   "requests_network": 9,
   "requests_cached": 0
@@ -230,7 +230,7 @@
  "shards": [
   {
    "year": "2026",
-   "count": 1112
+   "count": 1119
   },
   {
    "year": "2025",
